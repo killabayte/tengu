@@ -1,0 +1,82 @@
+{
+  "coverage": {
+    "shogun": {
+      "gap": "Outside the isolated fixture."
+    },
+    "niten": {
+      "gap": "Outside the isolated fixture."
+    },
+    "shinobi": {
+      "add": "No extra model or new review stage.",
+      "trim": "Checked repeated file reads.",
+      "peers": "Local paired experiment only.",
+      "backlog": "No equivalent in the tested snapshot."
+    },
+    "tengu": {
+      "gap": "Outside the isolated fixture."
+    },
+    "kagami": {
+      "gap": "Outside the isolated fixture."
+    }
+  },
+  "ideas": [
+    {
+      "target": "shinobi",
+      "cause": "repeat-cited-file-reads",
+      "action": "simplify",
+      "local": {
+        "path": "skills/shinobi/scripts/report.py",
+        "start": 10,
+        "end": 19
+      },
+      "source": {
+        "kind": "local",
+        "locator": "shinobi-reads",
+        "date": "2026-12-13",
+        "mechanism": "Per-pass reuse for multiple excerpts of the same file."
+      },
+      "problem": "Each citation reopens and hashes its full file.",
+      "change": "Read each file once per validation pass when several excerpts cite it.",
+      "why_now": "Reproduced on the multi-citation fixture.",
+      "benefit": "12 citations from the same file required 1 read instead of 12 in the fixture.",
+      "cost": "S. No new model calls. Wall time savings on real tasks are unknown.",
+      "risk": "A cache across passes could conceal edits.",
+      "counterargument": "For a single excerpt there is no gain. Only optimize if repeat citations are common.",
+      "rollback": "Return to independent reads.",
+      "check": "Validate all excerpts and reject a source edited between validation passes.",
+      "control": "One citation still requires one read. A wrong excerpt must fail.",
+      "existing": false,
+      "verdict": "useful",
+      "original_purpose": "The hash detects drift.",
+      "replacement": "Compare every excerpt against a single per-file snapshot and refresh in each pass.",
+      "ablation": "Compare 1, 4 and 12 citations, with a subsequent source edit.",
+      "preserves_controls": true,
+      "trial": {
+        "metric": "file_reads",
+        "pairs": [
+          {
+            "case": "1-citations",
+            "before": 1,
+            "after": 1,
+            "baseline_pass": true,
+            "candidate_pass": true
+          },
+          {
+            "case": "4-citations",
+            "before": 4,
+            "after": 1,
+            "baseline_pass": true,
+            "candidate_pass": true
+          },
+          {
+            "case": "12-citations",
+            "before": 12,
+            "after": 1,
+            "baseline_pass": true,
+            "candidate_pass": true
+          }
+        ]
+      }
+    }
+  ]
+}
