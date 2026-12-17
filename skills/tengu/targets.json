@@ -1,0 +1,40 @@
+{
+  "shogun": {
+    "focus": "Planning, requirement traceability, risk and rollback criteria, independent plan review",
+    "peers": [
+      "github/spec-kit",
+      "obra/superpowers",
+      "Fission-AI/OpenSpec"
+    ]
+  },
+  "niten": {
+    "focus": "Two-agent implementation and review, recovery, incremental changes and verification",
+    "peers": [
+      "obra/superpowers",
+      "langchain-ai/langgraph",
+      "Aider-AI/aider"
+    ]
+  },
+  "shinobi": {
+    "focus": "Research agents, retrieval quality, provenance, counterevidence and context cost",
+    "peers": [
+      "langchain-ai/open_deep_research",
+      "assafelovic/gpt-researcher",
+      "stanford-oval/storm"
+    ]
+  },
+  "tengu": {
+    "focus": "Recommendation quality, duplicate detection, coverage gaps and evaluation of adopted ideas",
+    "peers": [
+      "promptfoo/promptfoo",
+      "openai/evals"
+    ]
+  },
+  "kagami": {
+    "focus": "Independent acceptance verification and false passes",
+    "peers": [
+      "openai/evals",
+      "promptfoo/promptfoo"
+    ]
+  }
+}
