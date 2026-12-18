@@ -2,7 +2,7 @@
 
 # Tengu
 
-Tengu reviews the Kusanagi DevOps skills together. Claude looks for gaps between projects and work they could stop doing. Codex can veto each proposal. You decide what to take to the maintainers. Tengu never changes a project.
+Tengu reviews the six DevOps skills of the family together. Claude looks for gaps between projects and work they could stop doing. Codex can veto each proposal. You decide what to take to the maintainers. Tengu never changes a project.
 
 [Interactive guide](https://killabayte.github.io/tengu/#walkthrough) · [Offline guide](https://github.com/killabayte/tengu/archive/refs/heads/gh-pages.zip) · [Quick start](#quick-start) · [Settings](#settings) · [Integration](docs/integration.md)
 
@@ -81,11 +81,11 @@ Kurama’s `optimize` shows how to start `/tengu` yourself. Check access before 
 | Project | Role |
 | --- | --- |
 | [Shinobi](https://github.com/killabayte/shinobi) | Research and evidence |
-| [Shogun](https://github.com/killabayte/shogun) | Opus plans and Astra reviews |
-| [Niten](https://github.com/killabayte/niten) | Opus builds each stage and Astra reviews it |
-| [Kagami](https://github.com/killabayte/kagami) | Independent acceptance against the request |
-| [Kurama](https://github.com/killabayte/kurama) | Runs the chain with your approval of the plan |
-| **Tengu** | Periodic review of all six, including itself |
+| [Shogun](https://github.com/killabayte/shogun) | Plan: Opus writes, Codex Astra reviews |
+| [Niten](https://github.com/killabayte/niten) | Implement: Opus builds each stage, Astra reviews it |
+| [Kagami](https://github.com/killabayte/kagami) | Independent acceptance of the finished change |
+| [Kurama](https://github.com/killabayte/kurama) | Runs the whole chain, with your approval of the plan |
+| **Tengu** | Periodic review of all of the above |
 
 ## Development
 
