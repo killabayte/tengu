@@ -1,6 +1,6 @@
 # Review packet
 
-Send one English JSON object to `preview RUN`, then `finish RUN` on stdin. Write only material cleared for both providers. Check every excerpt in the preview. The Tengu clone’s `examples/packet.json` is synthetic. Shinobi already tracks that idea as S16.
+Send one English JSON object on stdin to `preview RUN`, then to `finish RUN`. The Tengu clone’s `examples/packet.json` is synthetic. Shinobi already tracks that idea as S16.
 
 - `coverage` maps each of `shinobi`, `shogun`, `niten`, `kagami`, `kurama`, `tengu` to one short note. Name the capability and cost checked, the relevant backlog or peer, and any limits. For a missing clone give the reason.
 - `ideas` is a list of new, worthwhile proposals. Use `[]` when none qualify.
@@ -17,6 +17,6 @@ Send one English JSON object to `preview RUN`, then `finish RUN` on stdin. Write
 
 Use `add` for a handoff mismatch fix. Local evidence needs a `trial` unless pinned lines in two projects demonstrate the addition. For a simplification, removal or replacement, supply a trial or cite public or private retirement evidence with `retirement_proof` covering the old purpose, remaining guarantees and absence of consumers.
 
-Use the same tasks, settings and checks in each trial. Give `metric` any non-empty name and supply `pairs` with unique `case`, nonnegative `before` and `after` costs and boolean `baseline_pass` and `candidate_pass`. Include failures. Failed checks withhold the idea. Removal and simplification also need positive median savings.
+A `trial` is an object with a `metric` name and `pairs`. Each pair has a unique `case`, nonnegative `before` and `after` costs and boolean `baseline_pass` and `candidate_pass`. Use the same tasks, settings and checks on both sides. Report failed checks too. They withhold the idea. Removal and simplification also need positive median savings.
 
-The helper checks structure, dates, lines and numbers. Claude and Codex judge truth, materiality, overlap and controls. Read `skipped` for withheld causes and `review` for the final vetoes.
+The helper checks structure, dates, lines and numbers. You and Codex judge the rest. The preview lists withheld causes in `skipped`.

@@ -14,7 +14,7 @@ Never edit, fetch into, commit to or open an issue or pull request in a target, 
 
 ## 1. Set the scope
 
-Use `python3 -B "${CLAUDE_SKILL_DIR}/scripts/tengu.py" COMMAND`. If the placeholder is literal, use the helper beside this skill under `scripts/`. Run `start PARENT` from the directory containing the sibling clones (`PARENT` is then `.`), or pass their common parent explicitly. Use `--since YYYY-MM-DD` for a different window. Keep the returned run path as RUN. Flag any difference from the requested model or effort.
+Use `python3 -B "${CLAUDE_SKILL_DIR}/scripts/tengu.py" COMMAND`. If the placeholder is literal, use the helper beside this skill under `scripts/`. Run `start PARENT`. PARENT is the directory containing the sibling clones, usually `.`. Use `--since YYYY-MM-DD` for a different window. Keep the returned run path as RUN. Whenever you are not the `claude` model in the returned `pair`, say so first. The skill sets it for one turn at most. The user keeps it with `claude --model MODEL --effort max`.
 
 Use only material approved for both providers. Default to local clones and public sources. Respect narrower limits. For each explicitly authorized private scope add `--private ALIAS` at start. Use neutral labels and sanitized observations only. Keep internal locators, code, identifiers and transcripts out of packets and public queries. Use a separate TENGU_HOME for a different audience. Never search for credentials.
 
@@ -31,6 +31,6 @@ Read `history`, then the pinned revisions. A missing clone is a gap. Note tracke
 
 Choose one owner per cause. Compare doing nothing, removing a step, simplifying, replacing and adding. Preserve independent review, approval, privacy, compatibility and rollback. For removals test equivalent fixtures with and without the step, including a failure and a clean control, or prove retirement and no remaining consumers. Report measured cost separately from predicted impact. A synthetic saving alone says nothing about frequency.
 
-Read `${CLAUDE_SKILL_DIR}/packet.md`. Send JSON on stdin with a quoted heredoc to `preview RUN`. Inspect the excerpts, omissions and private scope. Correct errors, then run `finish RUN` in the background with the same input format. Wait for it to finish. The independent Codex review takes minutes even with zero ideas. On failure report incomplete and stop. Never retry for a different verdict.
+Read `${CLAUDE_SKILL_DIR}/packet.md`. Send the packet on stdin with a quoted heredoc to `preview RUN`. Inspect the excerpts, omissions and private scope. Correct errors, then run `finish RUN` in the background with the same input. Wait: the Codex review takes minutes even with zero ideas. On failure report incomplete and stop. Never retry for a different verdict.
 
-Read `report.md` and `result.json`. Show only surviving proposals in order of impact, with owner, evidence, trade-off, verification and rollback. Mention gaps and the report path. The user decides what to take to each maintainer's improvement cycle. Stop here.
+Read `report.md` in RUN. Show only surviving proposals in order of impact, with owner, evidence, trade-off, verification and rollback. Mention gaps and the report path. The user decides what to take to each maintainer's improvement cycle. Stop here.

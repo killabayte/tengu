@@ -10,7 +10,7 @@
 
 Kurama reads `skills/tengu/SKILL.md`, substitutes `${CLAUDE_SKILL_DIR}`, and launches Claude with this object in `TENGU_PAIR`. It allows public and local evidence only. Keep explicit instructions in the body. Kurama passes the file as text, so only its own CLI flags enforce tool restrictions. Its current flags deny Agent and Task.
 
-Tengu accepts a supplied pair with Claude at `max` and Codex at `max` or `ultra`. Otherwise the skill requests the Claude profile and the helper uses the Codex default from `frontier.json` with optional environment overrides. Change the Claude ID in both files together. No catalog lookup or automatic promotion. The helper checks the profile again at finish.
+Tengu accepts a supplied pair with Claude at `max` and Codex at `max` or `ultra`. Otherwise the skill requests the Claude profile and the helper uses the Codex default from `frontier.json` with optional environment overrides. Change the Claude ID in `frontier.json`, the skill and the README together. No catalog lookup or automatic promotion. The helper checks the profile again at finish.
 
 ## Shinobi and Kagami
 

@@ -17,9 +17,15 @@ python3 tengu/install.py
 
 The installer links `skills/tengu` under `~/.claude/skills` or `$CLAUDE_CONFIG_DIR/skills`. Keep the clone in place. To unlink it, run `python3 tengu/install.py --uninstall`.
 
-Open Claude Code in that folder. To keep the model and effort for the whole session, start it with `claude --model claude-fable-5-2 --effort max`.
+Open Claude Code in that folder with the review profile, then ask for a review.
+
+```sh
+claude --model claude-fable-5-2 --effort max
+```
 
 > /tengu Review this week’s handoffs. Check repeated work first. Use the local clones and public sources only.
+
+The skill also requests this profile, but only for one turn that starts with `/tengu`. In plan mode or auto mode the session can keep its own model. Claude tells you when it runs on another model.
 
 You can limit research to local files. Both hosted models still take part. Each review uses one Codex turn, even on a quiet week. Nothing runs on a schedule.
 
@@ -56,7 +62,7 @@ Each review has a private folder with `run.json`. A successful finish adds `repo
 
 | Setting | Default | How to change it |
 | --- | --- | --- |
-| Claude | `claude-fable-5-2` at `max` | Requested by the [skill](skills/tengu/SKILL.md) for the review turn |
+| Claude | `claude-fable-5-2` at `max` | The start line above. The [skill](skills/tengu/SKILL.md) requests it for one `/tengu` turn. |
 | Codex | `gpt-6.3-astra` at `max` | `TENGU_MODEL`, `TENGU_EFFORT` (`high`, `xhigh`, `max`, `ultra`) |
 | Codex client | `codex` on PATH | `TENGU_CODEX` with an absolute executable path |
 | Records | `~/.local/state/tengu` | `TENGU_HOME` outside the clones |
