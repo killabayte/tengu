@@ -1,56 +1,36 @@
 {
   "coverage": {
-    "shogun": {
-      "gap": "Outside the isolated fixture."
-    },
-    "niten": {
-      "gap": "Outside the isolated fixture."
-    },
-    "shinobi": {
-      "add": "No extra model or new review stage.",
-      "trim": "Checked repeated file reads.",
-      "peers": "Local paired experiment only.",
-      "backlog": "No equivalent in the tested snapshot."
-    },
-    "tengu": {
-      "gap": "Outside the isolated fixture."
-    },
-    "kagami": {
-      "gap": "Outside the isolated fixture."
-    }
+    "shogun": "Outside this isolated fixture.",
+    "niten": "Outside this isolated fixture.",
+    "shinobi": "Checked read cost and stale citations. Synthetic baseline without a backlog. No public search.",
+    "kagami": "Outside this isolated fixture.",
+    "kurama": "Outside this isolated fixture.",
+    "tengu": "Outside this isolated fixture."
   },
   "ideas": [
     {
       "target": "shinobi",
       "cause": "repeat-cited-file-reads",
       "action": "simplify",
-      "local": {
-        "path": "skills/shinobi/scripts/report.py",
-        "start": 10,
-        "end": 19
-      },
+      "local": [
+        {
+          "target": "shinobi",
+          "path": "skills/shinobi/scripts/report.py",
+          "start": 10,
+          "end": 19
+        }
+      ],
       "source": {
         "kind": "local",
         "locator": "shinobi-reads",
-        "date": "2026-12-13",
-        "mechanism": "Per-pass reuse for multiple excerpts of the same file."
+        "date": "2020-01-01",
+        "mechanism": "Read the same file for 1, 4 and 12 citations. Check again after an edit."
       },
       "problem": "Each citation reopens and hashes its full file.",
       "change": "Read each file once per validation pass when several excerpts cite it.",
-      "why_now": "Reproduced on the multi-citation fixture.",
-      "benefit": "12 citations from the same file required 1 read instead of 12 in the fixture.",
-      "cost": "S. No new model calls. Wall time savings on real tasks are unknown.",
-      "risk": "A cache across passes could conceal edits.",
-      "counterargument": "For a single excerpt there is no gain. Only optimize if repeat citations are common.",
+      "tradeoff": "Twelve reads fall to one. Extra memory buys nothing for one citation. Real demand is unknown.",
+      "check": "Check every excerpt. Reject a wrong excerpt and a file changed between passes.",
       "rollback": "Return to independent reads.",
-      "check": "Validate all excerpts and reject a source edited between validation passes.",
-      "control": "One citation still requires one read. A wrong excerpt must fail.",
-      "existing": false,
-      "verdict": "useful",
-      "original_purpose": "The hash detects drift.",
-      "replacement": "Compare every excerpt against a single per-file snapshot and refresh in each pass.",
-      "ablation": "Compare 1, 4 and 12 citations, with a subsequent source edit.",
-      "preserves_controls": true,
       "trial": {
         "metric": "file_reads",
         "pairs": [

@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
-import os,sys,json
+"""Stand in for one ephemeral Codex turn."""
+import json
+import os
 from pathlib import Path
-args=sys.argv[1:]
-if args==["debug","models"]:
-    print(json.dumps({"models":[{"slug":"future","supported_reasoning_levels":[{"effort":os.getenv("LEVEL","max")}]}]}))
-elif Path(sys.argv[0]).name=="claude":
-    print(os.environ["TENGU_PAIR"])
-    assert args[:4]==["--model","future2","--effort","max"]
-else:
-    assert 'model_reasoning_effort="max"' in args and "future" in args
-    data=json.loads(sys.stdin.read().splitlines()[-1])
-    choice=os.getenv("DECISION","keep")
-    out={"coverage":"Fixture", "decisions":[dict(key=k,decision=choice,reason="fixture") for k in data["excerpts"]]}
-    Path(args[args.index("-o")+1]).write_text(json.dumps(out))
+import sys
+
+args = sys.argv
+assert all(x in args for x in ("--json", "--ephemeral", "read-only", "--ignore-user-config",
+                               "multi_agent", "multi_agent_v2", 'web_search="disabled"'))
+packet = json.loads(sys.stdin.read().split("\n")[-1])
+profile = packet["pair"]
+assert profile["codex"] in args and f'model_reasoning_effort="{profile["codex_effort"]}"' in args
+choice = os.getenv("DECISION", "keep")
+if choice == "tool":
+    print(json.dumps(dict(type="item.started", item=dict(type="command_execution"))))
+    choice = "keep"
+rows = [dict(key=i["key"], decision=choice, reason="fixture") for i in packet["ideas"]]
+Path(args[args.index("-o")+1]).write_text(json.dumps(dict(coverage="Checked.", decisions=rows)))
+print(json.dumps(dict(type="turn.completed")))

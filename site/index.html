@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Tengu — Weekly review of the Kusanagi skills</title>
+  <meta name="description" content="Follow one weekly review across six Kusanagi projects. See how Tengu checks a saving against the evidence and avoids a duplicate proposal.">
+  <meta property="og:title" content="Tengu — What can we leave out?">
+  <meta property="og:description" content="A dozen reads become one in a trial. Would you recommend the change?">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://killabayte.github.io/tengu/assets/tengu.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23142038'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23ffb19b'/%3E%3Crect x='8' y='30' width='48' height='4' fill='%23142038'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast wrap">
+    <a class="brand" href="#main"><span class="crest" aria-hidden="true"></span>Tengu</a>
+    <nav aria-label="Primary"><a href="#walkthrough">Walkthrough</a><a href="#install">Install</a><a class="nav-repo" href="https://github.com/killabayte/tengu">GitHub</a></nav>
+  </header>
+  <main id="main">
+    <section class="cover wrap" aria-labelledby="cover-title">
+      <div class="cover-copy">
+        <p class="kicker"><span aria-hidden="true"></span> Kusanagi · Weekly review</p>
+        <h1 id="cover-title">What can we<br><em>leave out?</em></h1>
+        <p class="lede">Tengu looks across six DevOps projects for a missed handoff or a step you can retire. Claude follows the evidence. Codex can veto each idea. You decide what to change.</p>
+        <div class="actions"><a class="button primary" href="#walkthrough">Follow a review</a><a class="text-link" href="#install">Install Tengu</a></div>
+      </div>
+      <figure class="print"><span aria-hidden="true">天狗</span><img src="assets/tengu.webp" width="1536" height="1024" fetchpriority="high" alt="Tengu in indigo and vermilion."></figure>
+    </section>
+
+    <section class="walk wrap" id="walkthrough" aria-labelledby="walk-title">
+      <div class="section-intro">
+        <div><p class="kicker"><span aria-hidden="true"></span> Interactive walkthrough</p><h2 id="walk-title">Twelve reads for one file</h2></div>
+        <p>This week, a trial saves eleven reads. Follow the evidence and see why the report still recommends no change.</p>
+      </div>
+      <div class="desk">
+        <aside class="rail">
+          <div class="rail-top"><span class="mini-mark" aria-hidden="true"></span><span class="mono">Weekly review</span></div>
+          <div class="rail-label">Your question</div>
+          <blockquote>“Can we cut repeated work without missing an edit?”</blockquote>
+          <div class="rail-label">Who does what</div>
+          <dl class="roles"><div><dt>Claude</dt><dd>Investigates</dd></div><div><dt>Tengu</dt><dd>Checks the numbers</dd></div><div><dt>Codex</dt><dd>Challenges the case</dd></div><div><dt>You</dt><dd>Choose the next step</dd></div></dl>
+        </aside>
+        <div class="sheet">
+          <div id="stages" class="stages" role="group" aria-label="Walkthrough stages" hidden></div>
+          <article>
+            <section class="frame" data-stage="Scope">
+              <p class="state">01 / Local commits</p><h3>Start with the same six revisions.</h3>
+              <p>Tengu records the commit in each clone. Claude reads previous decisions and the projects’ own backlogs. One old idea stands out in Shinobi, where research passes to planning.</p>
+              <div class="excerpt"><span>Shinobi · idea S16</span><p>Read a file just once when several citations point to it. First find out how often this happens.</p></div>
+            </section>
+            <section class="frame" data-stage="Trace">
+              <p class="state">02 / Research to planning</p><h3>What does that extra read protect?</h3>
+              <p>Shinobi checks each citation before Shogun gets the brief. If the file changed after research, planning must wait. A copy kept too long would hide the edit.</p>
+              <div class="excerpt"><span>Shinobi · 355d937</span><p><code>report.py</code> lines 12–21 check the hash and excerpt. <code>sources.py</code> lines 94–103 reuse the file list but still read the file.</p></div>
+            </section>
+            <section class="frame" data-stage="Trial">
+              <p class="state">03 / Paired trial</p><h3>Reuse the file for one check.</h3>
+              <p>In a disposable repository, the prototype forgets its copy after each check. Both versions detect a later edit. Choose the number of citations to compare full reads.</p>
+              <div class="samples" role="group" aria-label="Citations of one file" hidden>
+                <button type="button" aria-pressed="false">1</button>
+                <button type="button" aria-pressed="false">4</button>
+                <button type="button" aria-pressed="true">12</button>
+              </div>
+              <div class="excerpt"><span>Full file reads · baseline → prototype</span><p id="measurement" aria-live="polite">1 → 1, 4 → 1 and 12 → 1. Median saving of three reads.</p></div>
+            </section>
+            <section class="frame" data-stage="Decide">
+              <p class="state alert">04 / Check the backlog</p><h3>The result is real. Is it new?</h3>
+              <p>S16 already records the same saving. The experiment says nothing about how many real briefs cite the same file repeatedly or how much time a cache would save. Claude leaves it out.</p>
+              <div class="excerpt"><span>Preview · Shinobi</span><p>Both checks caught the edit. The owner still needs evidence from real use.</p></div>
+            </section>
+            <section class="frame" data-stage="Report">
+              <p class="state ready">05 / Independent review</p><h3>A quiet week counts.</h3>
+              <p>In this example, no other proposal survives. Codex checks coverage even with an empty list. Tengu saves the report outside the clones and leaves S16 with Shinobi’s maintainer.</p>
+              <div class="excerpt"><span>report.md · example</span><p>No changes recommended. We could verify read counts only. No private run records were in scope.</p></div>
+            </section>
+          </article>
+          <div class="playback" hidden><span id="counter" aria-live="polite"></span><div><button id="back" type="button">Back</button><button id="forward" type="button">Next stage</button></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="install" id="install" aria-labelledby="install-title">
+      <div class="install-inner wrap">
+        <div><p class="kicker"><span aria-hidden="true"></span> Quick start</p><h2 id="install-title">Install <em>Tengu</em></h2>
+          <p>Use Python 3.9 or later, Git and signed-in Claude Code and Codex clients on macOS or Linux. Clone Tengu beside Shinobi, Shogun, Niten, Kagami and Kurama. Keep the clone in place.</p>
+        </div>
+        <div class="terminal"><div class="command-head"><span>Terminal</span><button type="button" data-copy="commands" hidden>Copy commands</button></div>
+          <pre id="commands">git clone https://github.com/killabayte/tengu.git
+python3 tengu/install.py</pre>
+          <div class="command-head"><span>Claude Code in the parent folder</span><button type="button" data-copy="invocation" hidden>Copy prompt</button></div>
+          <p id="invocation" class="prompt">/tengu Review this week’s handoffs. Check repeated work first. Use the local clones and public sources only.</p>
+          <span id="copy-status" class="sr" role="status"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a class="brand" href="#main"><span class="crest" aria-hidden="true"></span>Tengu</a><div><a href="https://killabayte.github.io/shinobi/">Shinobi guide</a><a href="https://killabayte.github.io/kagami/">Kagami guide</a><a href="https://github.com/killabayte/tengu/blob/main/examples/shinobi_reads.py">Read experiment</a><a href="https://github.com/killabayte/tengu">Source on GitHub</a><a href="https://github.com/killabayte/tengu/blob/main/LICENSE">MIT license</a></div></footer>
+</body>
+</html>
