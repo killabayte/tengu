@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """Local, read-only review of the Kusanagi family. Write only private review state."""
 import argparse
-import panel
 from datetime import date, timedelta
 import fcntl
 import json
 import os
 from pathlib import Path
 import re
+import subprocess
 import sys
 import tempfile
-from uuid import uuid4
 
+import panel
 from audit import compare, markdown, review
-from collect import TARGETS, feeds, inventory, lines
+from collect import TARGETS, inventory, lines
 
 
 def dump(obj):
@@ -33,8 +33,12 @@ def read(path):
 def past(home):
     history = {}
     for file in sorted(home.glob("*/result.json"), key=lambda p: p.stat().st_mtime_ns):
-        for row in read(file)["ideas"]:
-            history[row["key"]] = row
+        result = read(file)
+        for d in result.get("review", {}).get("decisions", []):
+            if d["decision"] == "drop":
+                history[d["key"]] = dict(date=result["date"], drop=d["reason"])
+        for row in result["ideas"]:
+            history[row["key"]] = dict(date=row["source"]["date"], keep=row["change"])
     return history
 
 
@@ -55,18 +59,19 @@ def execute(args):
         state = {"pair": panel.pair(), "parent": str(parent), "targets": inventory(parent), "private": args.private,
                  "date": str(now), "since": str(since)}
         home.mkdir(mode=0o700, parents=True, exist_ok=True)
-        run = home / (str(now) + "-" + uuid4().hex[:10])
-        run.mkdir(mode=0o700)
+        run = Path(tempfile.mkdtemp(prefix=f"{now}-", dir=home))
         write(run/"run.json", dump(state))
-        if args.feeds:
-            write(run/"feeds.json", dump(feeds(since, now)))
-        return {"run": str(run), "compare": TARGETS, "previous_keys": list(past(home)), **state}
+        return {"run": str(run), "pins": {k: v.get("sha") for k, v in state["targets"].items()},
+                "dirty": [k for k, v in state["targets"].items() if v.get("dirty")],
+                "pair": state["pair"], "since": state["since"], "date": state["date"]}
     if args.cmd == "history":
         return past(home)
     run = args.run.resolve(strict=True)
-    if run.parent != home or run.is_symlink():
+    if run.parent != home:
         raise ValueError("Use a Tengu run under TENGU_HOME")
     state = read(run/"run.json")
+    if set(state["targets"]) != set(TARGETS):
+        raise ValueError("Targets changed. Start a fresh review.")
     if args.cmd == "show":
         return {"text": lines(state, args.target, args.path, args.start, args.end)}
     with (home/".lock").open("a") as lock:
@@ -75,8 +80,8 @@ def execute(args):
             return read(run/"result.json")
         result = review(state, json.load(sys.stdin), past(home))
         if args.cmd == "finish":
-            note = panel.challenge(state, result)
-            write(run/"report.md", markdown(result) + note)
+            panel.challenge(result)
+            write(run/"report.md", markdown(result))
             write(run/"result.json", dump(result))
         return result
 
@@ -88,9 +93,8 @@ def main():
     start = commands.add_parser("start", help="inventory sibling clones at their local HEAD")
     start.add_argument("parent", type=Path)
     start.add_argument("--since", type=date.fromisoformat)
-    start.add_argument("--feeds", action="store_true", help="sample public GitHub releases")
     start.add_argument("--private", action="append", default=[], help="allowed private source alias")
-    commands.add_parser("history", help="show previously selected causes")
+    commands.add_parser("history", help="show the last independent decision for each cause")
     commands.add_parser("compare", help="compare paired fixture costs from stdin")
     for name in ("show", "preview", "finish"):
         cmd = commands.add_parser(name)
@@ -102,8 +106,8 @@ def main():
             cmd.add_argument("end", type=int)
     try:
         print(dump(execute(parser.parse_args())), end="")
-    except (ValueError, KeyError, OSError, TypeError, AttributeError, OverflowError) as exc:
-        parser.exit(2, f"tengu: {exc}\n")
+    except (ValueError, KeyError, OSError, TypeError, AttributeError, OverflowError, subprocess.SubprocessError) as exc:
+        parser.exit(2, f"tengu: {'Missing key ' if isinstance(exc, KeyError) else ''}{exc}\n")
 
 
 if __name__ == "__main__":

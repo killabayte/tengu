@@ -1,21 +1,22 @@
 # Review packet
 
-Use a JSON object with coverage and ideas. No qualifying ideas means an empty array. Include all five lowercase project names under coverage. For each pinned target include nonempty strings add, trim, peers and backlog, each describing checks actually made. For an unavailable target use {"gap":"reason"}. Give each retained idea the following fields.
+Send one English JSON object on stdin to `preview RUN`, then to `finish RUN`. The Tengu clone’s `examples/packet.json` is synthetic. Shinobi already tracks that idea as S16.
 
-| Field | Meaning |
+- `coverage` maps each of `shinobi`, `shogun`, `niten`, `kagami`, `kurama`, `tengu` to one short note. Name the capability and cost checked, the relevant backlog or peer, and any limits. For a missing clone give the reason.
+- `ideas` is a list of new, worthwhile proposals. Use `[]` when none qualify.
+
+| Field per idea | What to send |
 | --- | --- |
-| target, cause, action | Target name, stable lowercase hyphenated root cause and one of add, replace, simplify, remove |
-| local | Object with path, start and end inside the target's pinned revision, one-based inclusive |
-| source | Object with kind, locator, date (YYYY-MM-DD) and mechanism. Use public with a canonical HTTPS link, private with an approved alias or local with a synthetic fixture slug and a paired trial. |
-| problem, change, why_now | Current issue, smallest proposed change, current evidence that makes it worth acting on |
-| benefit, cost | Observed or explicitly predicted benefit, effort, ongoing latency and token impact |
-| risk, counterargument, rollback | Strongest objection, possible damage and undo path |
-| check, control | An observable acceptance test and a counterexample that must keep working |
-| existing, verdict | Boolean for already solved or covered. Only false and verdict useful qualify. |
-| new_evidence | Required for reopening a previously proposed cause, with newer dated evidence and a changed mechanism description |
+| `target`, `cause`, `action` | Owner's lowercase project name, stable hyphenated cause, and `add`, `simplify`, `remove` or `replace` |
+| `local` | List of objects with `target`, `path`, `start`, `end`. Cite the owner and both sides of any handoff. Use 1–160 lines per range, one-based and inclusive. The helper adds the pinned excerpts. |
+| `source` | Object with `kind`, `locator`, `date` (YYYY-MM-DD) and `mechanism` (what transfers or how to reproduce). Use `public` with a primary HTTPS link without a query, `private` with an approved alias or `local` with an invented fixture slug. |
+| `problem`, `change` | Observed failure or cost, then the smallest fix |
+| `tradeoff` | Benefit, cost, strongest objection and why a simpler option falls short |
+| `check`, `rollback` | A test and its control, what must keep working, and how to undo |
+| `new_evidence` | For repeats, explain what changed. The evidence date must exceed the prior source date, or the review date for a veto. |
 
-For add and replace include simpler_option and set worth_extra_work true only after justifying complexity. For simplify, remove and replace include original_purpose, replacement, ablation and preserves_controls. Include the actual trial or a verified retirement (retirement_verified true and retirement_proof covering the upstream change and absence of remaining consumers).
+Use `add` for a handoff mismatch fix. Local evidence needs a `trial` unless pinned lines in two projects demonstrate the addition. For a simplification, removal or replacement, supply a trial or cite public or private retirement evidence with `retirement_proof` covering the old purpose, remaining guarantees and absence of consumers.
 
-A trial has a metric of tokens, model_calls, tool_calls, seconds, retries, manual_steps, prompt_bytes or file_reads. Its pairs are objects with unique case, numeric before and after costs, boolean baseline_pass and candidate_pass. Record all trials including regressions. Use the same task, constraints, model, effort and checks. A failed check blocks the proposal. A removal or simplification with no positive median saving fails. Do not treat the median as a statistical guarantee.
+A `trial` is an object with a `metric` name and `pairs`. Each pair has a unique `case`, nonnegative `before` and `after` costs and boolean `baseline_pass` and `candidate_pass`. Use the same tasks, settings and checks on both sides. Report failed checks too. They withhold the idea. Removal and simplification also need positive median savings.
 
-The helper checks form and local evidence ranges. The reviewer must verify source truth, relevance, retirement claims, novelty and materiality. Keep prose concise and sanitized. All retained fields can appear in the report or private ledger.
+The helper checks structure, dates, lines and numbers. You and Codex judge the rest. The preview lists withheld causes in `skipped`.

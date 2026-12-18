@@ -24,7 +24,7 @@
     ]
   },
   "tengu": {
-    "focus": "Recommendation quality, duplicate detection, coverage gaps and evaluation of adopted ideas",
+    "focus": "Novelty, adopted proposals, missed handoff failures and review cost",
     "peers": [
       "promptfoo/promptfoo",
       "openai/evals"
@@ -35,6 +35,13 @@
     "peers": [
       "openai/evals",
       "promptfoo/promptfoo"
+    ]
+  },
+  "kurama": {
+    "focus": "Orchestration, approval, repair budgets and recovery across handoffs",
+    "peers": [
+      "langchain-ai/langgraph",
+      "temporalio/sdk-python"
     ]
   }
 }

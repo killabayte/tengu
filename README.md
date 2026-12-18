@@ -1,76 +1,97 @@
-# Tengu · 天狗
+[![Tengu weekly review guide](media/tengu-cover.webp)](https://killabayte.github.io/tengu/)
 
-*The mountain teacher asks what the apprentice can put down.*
+# Tengu
 
-Tengu is an independent reviewer for the Kusanagi DevOps skills. Claude Code investigates useful upgrades and work that can be retired safely. Codex challenges the evidence and can veto each proposal. A report with no changes is a successful outcome. Tengu leaves the reviewed projects untouched.
+Tengu reviews the Kusanagi DevOps skills together. Claude looks for gaps between projects and work they could stop doing. Codex can veto each proposal. You decide what to take to the maintainers. Tengu never changes a project.
 
-[Quick start](#quick-start) · [Review instructions](skills/tengu/SKILL.md) · [Packet format](skills/tengu/packet.md) · [Frontier pair](#frontier-pair)
-
-| Project | Inspect | Challenge |
-| --- | --- | --- |
-| Shogun | Planning and independent review | Redundant context, consultations and review loops |
-| Niten | Two-agent implementation and verification | Repeated full reviews, stale compatibility paths, duplicate checks |
-| Shinobi | Research, evidence and handoff | Redundant reads, overlapping searches, unnecessary context |
-| Kagami | Independent acceptance | False passes and repeated work |
-| Tengu | Quality of recommendations and their outcomes | Noisy feeds, stale rules and reviewer overhead |
+[Interactive guide](https://killabayte.github.io/tengu/#walkthrough) · [Offline guide](https://github.com/killabayte/tengu/archive/refs/heads/gh-pages.zip) · [Quick start](#quick-start) · [Settings](#settings) · [Integration](docs/integration.md)
 
 ## Quick start
 
-Use macOS or Linux with Git, Python 3.9+ and authenticated Claude Code and Codex clients. From the directory containing [shogun](https://github.com/killabayte/shogun), [niten](https://github.com/killabayte/niten), [shinobi](https://github.com/killabayte/shinobi) and [kagami](https://github.com/killabayte/kagami), run the following commands. Missing clones are recorded as coverage gaps.
+Use macOS or Linux, Git, Python 3.9 or later and signed-in Claude Code and Codex clients. From the folder containing your trusted family clones, run
 
 ```sh
 git clone https://github.com/killabayte/tengu.git
 python3 tengu/install.py
-python3 tengu/session.py --show
-python3 tengu/session.py
 ```
 
-The installer links `skills/tengu` into the Claude Code skills directory. Keep the checkout. Use `python3 tengu/install.py --uninstall` to remove only this link. The launcher checks the Codex catalog and starts Claude Code with the configured pair. Confirm the active Claude model and effort before asking for the review.
+The installer links `skills/tengu` under `~/.claude/skills` or `$CLAUDE_CONFIG_DIR/skills`. Keep the clone in place. To unlink it, run `python3 tengu/install.py --uninstall`.
 
-> /tengu Compare all five projects with current public alternatives. Check unnecessary work first. Use only public evidence and the five local clones. Respond in Russian.
-
-> /tengu Also use the authorized platform team's run summaries under the alias team-metrics. Keep private details local. Check whether the previously suggested change reduced repeated tool calls.
-
-The [skill](skills/tengu/SKILL.md) directs the agent's searches, comparison and skeptical second pass. Native web tools and authorized connectors provide broader research. The Python helper inventories Git revisions, can sample public GitHub releases, validates citations and trial data, and keeps local history. The helper cannot judge whether an argument is true. No background daemon or scheduled job is installed. An external scheduler can issue the same brief.
-
-## Evidence and cost
-
-- Review the actual version. Git reads are pinned to local HEAD and ignore worktree edits. Check divergence from the remote when possible. The helper reads only file types listed in collect.py. Inspect other formats separately, and document scope limits.
-- Look beyond [seed peers](skills/tengu/targets.json). Verify release dates, upstream changes and counterexamples in the original sources. The optional feed sampler makes unauthenticated public requests for one page of up to 30 releases per peer. Rate limits and failures are surfaced. No network access is needed for local validation.
-- Group duplicates by cause. The ledger enforces stable keys across completed reviews. Semantic duplicate checks against earlier reports and project backlogs are the agent's responsibility. Reopening needs a newer source, changed evidence and an explanation.
-- Report a new step only when simpler options are inadequate. For simplification and removal, test the same fixtures with and without the step or verify retirement and the absence of consumers. Preserve review independence, data boundaries, compatibility and rollback. Judge replacements on both sides. Failed paired checks block publication of the proposal. A trial is never permission to change a target.
-- Store state outside all projects at `~/.local/state/tengu` or an explicit `TENGU_HOME`. Run directories are owner-only, unencrypted. Authorize private scopes explicitly. An alias is a reference, not a permission grant or automatic redaction. Keep internal material out of queries, third-party tools and tracked files. Hosted models may receive what their client reads. Use approved clients and data only.
-
-## Reproduce locally
-
-From the Tengu checkout, run the offline suite with simulated clients.
+Open Claude Code in that folder with the review profile, then ask for a review.
 
 ```sh
-python3 -m unittest discover -s tests -v
+claude --model claude-fable-5-2 --effort max
 ```
 
-For a review, run these commands from the Tengu checkout **inside the session started by `session.py`**. The `start` and `finish` commands require the same launcher environment. Omit `--feeds` for a local inventory without public release requests.
+> /tengu Review this week’s handoffs. Check repeated work first. Use the local clones and public sources only.
 
-```sh
-T=skills/tengu/scripts/tengu.py
-python3 "$T" start .. --feeds
-python3 "$T" history
+The skill also requests this model, but only for a turn that starts with `/tengu`. In plan mode or auto mode the session can keep its own model. Claude tells you when it runs on another model.
+
+You can limit research to local files. Both hosted models still take part. Each review uses one Codex turn, even on a quiet week. Nothing runs on a schedule.
+
+## How it works
+
+```mermaid
+flowchart TD
+    A["Pin the six local commits"] --> B["Read history and member decisions"]
+    B --> C["Trace handoffs and check peers"]
+    C --> D["Preview evidence and trials"]
+    D --> E{"Independent Codex review"}
+    E -->|Complete| F["Local report with zero or more proposals"]
+    E -->|Unavailable| G["Incomplete"]
+    F --> H["You choose what to take to each owner"]
 ```
 
-Use the returned run path as RUN. See the [packet format](skills/tengu/packet.md). The agent prepares coverage and evidence for that exact inventory. Use `preview RUN` and `finish RUN` with the packet on standard input. Finish writes report.md and result.json exactly once. Each future run reads previous results from the same state directory. Use a separate TENGU_HOME for experiments.
+1. **Find the gap.** Claude checks both ends of a handoff, compares public alternatives and asks what could be added or retired. It checks each project's backlog and previous decisions first.
+2. **Test the case.** Tengu reads the cited lines at the pinned commits. A removal needs paired checks or evidence that the old step has retired and has no consumers.
+3. **Challenge it.** Codex sees the proposed changes, excerpts, trials and coverage. It can drop an idea or point out missing evidence. It cannot add work.
 
-### A removal experiment
+For example, the [Shinobi trial](examples/shinobi_reads.py) cuts twelve reads of one file to one. [Shinobi S16](https://github.com/killabayte/shinobi/blob/355d937a861812be1c30e3a17297c9030658be3e/improve/IDEAS.md#s16-read-each-file-once-per-validation-watch) already records that result. The open question is how often it matters. Repeating the trial alone earns no new proposal.
 
-[The optional example](examples/shinobi_reads.py) imports Python from a trusted local Shinobi checkout. It runs against temporary data and scopes the proposed cache to one validation pass. Run it only on a trusted checkout. It does not edit Shinobi.
+## Outcomes
 
-```sh
-python3 examples/shinobi_reads.py ../shinobi/skills/shinobi/scripts | python3 skills/tengu/scripts/tengu.py compare
-```
+| Result | What you get |
+| --- | --- |
+| Proposals | An owner, evidence, cost, check and rollback for each change. The owner can consider it in a separate improvement cycle. |
+| No change | A short report explaining coverage and gaps. Missing clones get no proposals. |
+| Incomplete | A failed check or missing reviewer. No final result. |
 
-On Shinobi b0dfbd9, 1, 4 and 12 references to the same file took 1, 4 and 12 full reads. A per-pass prototype took one read in each case. Both detected a subsequent edit. This measures reads only. Actual latency, cache memory and workload frequency still need measurement. The [example packet](examples/packet.json) is a synthetic isolated review with only Shinobi available. Do not reuse its coverage claims in a live report.
+Each review has a private folder with `run.json`. A successful finish adds `report.md` and `result.json`. The report is in English. Claude summarizes it in your language. A finished review is final. To redo it without suppressing repeated ideas, use a fresh `TENGU_HOME` or remove the original run folder before starting again.
 
-## Frontier pair
+## Settings
 
-Install and sign in to both CLIs. From the common parent, run python3 tengu/session.py --show for a Codex catalog check, then launch without --show. Verify Claude model and max in the client before /tengu. The launcher records requested settings, not vendor attestation. Do not change models mid-run. The author must use the launcher environment for start and finish. Preview is provisional. Finish sends the filtered packet and cited excerpts to Codex, including on weeks with no candidates. Use only data approved for both providers. A drop vetoes an idea. No reviewer means no final result.
+| Setting | Default | How to change it |
+| --- | --- | --- |
+| Claude | `claude-fable-5-2` at `max` | The start line above. The [skill](skills/tengu/SKILL.md) requests it for one `/tengu` turn. |
+| Codex | `gpt-6.3-astra` at `max` | `TENGU_MODEL`, `TENGU_EFFORT` (`high`, `xhigh`, `max`, `ultra`) |
+| Codex client | `codex` on PATH | `TENGU_CODEX` with an absolute executable path |
+| Records | `~/.local/state/tengu` | `TENGU_HOME` outside the clones |
+| Window | Last seven calendar days | Ask for a start date |
 
-The approved frontier IDs live in frontier.json. For a new generation test --config PATH on a clean control, a regression and an unnecessary change. Confirm both clients support the model and maximum reasoning. Codex uses ultra when listed, otherwise max. Claude uses max. Promote by replacing the config after testing. Keep the old file for rollback. No silent provider or model substitution. The weekly review flags newer candidates. Model names and catalog order alone cannot establish frontier status.
+Kurama's `optimize` supplies the model pair and efforts through `TENGU_PAIR`. Those settings take precedence. Check access before a review. The records show requested settings only.
+
+## Data and safety
+
+- Use trusted clones without credentials. Tengu reads committed files, flags tracked edits and reports gaps. It never fetches, edits a target, commits or opens an issue. The skill still needs shell access.
+- Public searches use public terms. Private evidence needs explicit scope and a neutral alias. Approve only material both providers may receive. Aliases do no redaction. Keep separate state folders for different audiences.
+- Runs hold plain text, including cited excerpts. Keep them private. Codex runs from a temporary folder with a read-only sandbox, web search and delegation disabled. Review the [limits](docs/integration.md) before sharing evidence.
+
+## The family
+
+| Project | Role |
+| --- | --- |
+| [Shinobi](https://github.com/killabayte/shinobi) | Research and evidence |
+| [Shogun](https://github.com/killabayte/shogun) | Opus plans and Astra reviews |
+| [Niten](https://github.com/killabayte/niten) | Opus builds each stage and Astra reviews it |
+| [Kagami](https://github.com/killabayte/kagami) | Independent acceptance against the request |
+| [Kurama](https://github.com/killabayte/kurama) | Runs the chain with your approval of the plan |
+| **Tengu** | Periodic review of all six, including itself |
+
+## Development
+
+- `make test` runs offline. `make test-family` also runs `make test-callers` against five trusted sibling clones next to this checkout. Set `FAMILY=/path` to point elsewhere. All model clients are simulated.
+- Read the [packet](skills/tengu/packet.md) and [helper](skills/tengu/scripts/tengu.py).
+- To improve Tengu itself, run `/improve-tengu` in this checkout. Follow [the cycle](improve/README.md).
+- To preview the guide, run `python3 -m http.server 8000 --directory site` and open `http://localhost:8000/`. To publish the committed guide, run `make publish-site`. This updates `gh-pages`.
+
+[MIT license](LICENSE) · Font licenses for [DM Sans](site/assets/fonts/dm-sans-LICENSE.txt) and [Instrument Serif](site/assets/fonts/instrument-serif-LICENSE.txt)
