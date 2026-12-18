@@ -2,7 +2,7 @@
 
 ## Kurama
 
-Kurama’s `optimize` returns the family directory and a local and public review prompt. The user starts `/tengu` in Claude Code. The skill owns the denied tools and Claude profile. Keep the requested Claude model in the skill, README and `panel.py` together. The helper chooses Codex and rechecks the pair at finish.
+Kurama does not start Tengu. The user starts `/tengu` in Claude Code from the family folder. The skill owns the denied tools and Claude profile. Keep the requested Claude model in the skill, README and `panel.py` together. The helper chooses Codex and rechecks the pair at finish.
 
 ## Shinobi and Kagami
 
@@ -33,8 +33,8 @@ The reviewer receives the checked packet including pinned excerpts, never the wh
 
 ## Offline checks
 
-`make test-callers` links the current checkout and the following clones into a temporary family. It checks six Git pins, the Shinobi example and Kurama’s `optimize` handoff without model clients. Move the Kurama branch pin after merge. It does not exercise the delivery pipeline. Update these pins and [CI](../.github/workflows/ci.yml) together after testing.
+`make test-callers` links the current checkout and the following clones into a temporary family. It checks six Git pins and the Shinobi example without model clients. It does not exercise the delivery pipeline. Update these pins and [CI](../.github/workflows/ci.yml) together after testing.
 
 | Shogun | Niten | Shinobi | Kagami | Kurama |
 | --- | --- | --- | --- | --- |
-| e6a372e | b346afa | 355d937 | a686267 | cac8011 |
+| 8659c37 | 8e90803 | 4145a02 | d493b18 | de321b6 |

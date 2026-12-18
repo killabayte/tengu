@@ -12,7 +12,7 @@ Start with the skill, keep the default pair at max, drop catalog ranking and rel
 
 ## T3. Retire the launch bridge (candidate)
 
-Kurama hands off to the native skill. Remove `session.py`, `frontier.json` and `TENGU_PAIR`. Check the prompt and family directory in `make test-callers`.
+Kurama hands off to the native skill. Remove `session.py`, `frontier.json` and `TENGU_PAIR`. Kurama 1.1.0 removed `optimize` (Kurama R16), so `make test-callers` no longer calls Kurama.
 
 ## T4. Match the skill’s denied tools (candidate)
 
