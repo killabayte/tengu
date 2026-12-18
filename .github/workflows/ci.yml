@@ -54,7 +54,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: killabayte/kurama
-          ref: 1b0da77e06a1190674ebdd8f861c2ecfd8d14b5d
+          ref: cac801105db21644bab28f605cb10ec64d12442f
           path: kurama
           persist-credentials: false
       - run: make test-callers

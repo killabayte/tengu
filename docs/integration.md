@@ -2,15 +2,11 @@
 
 ## Kurama
 
-`doctor` needs `tengu/frontier.json` and `tengu/session.py`. For `optimize`, Kurama reads one JSON object from `python3 tengu/session.py --show`: the two model IDs from `frontier.json` with `claude_effort` and `codex_effort` set to `max`.
-
-Kurama reads `skills/tengu/SKILL.md`, substitutes `${CLAUDE_SKILL_DIR}`, and launches Claude with this object in `TENGU_PAIR`. It allows public and local evidence only. Keep explicit instructions in the body. Kurama passes the file as text, so only its own CLI flags enforce tool restrictions. Its current flags deny Agent and Task.
-
-Tengu accepts a supplied pair with Claude at `max` and Codex at `max` or `ultra`. Otherwise the skill requests the Claude profile and the helper uses the Codex default from `frontier.json` with optional environment overrides. Change the Claude ID in `frontier.json`, the skill and the README together. No catalog lookup or automatic promotion. The helper checks the profile again at finish.
+Kurama’s `optimize` returns the family directory and a local and public review prompt. The user starts `/tengu` in Claude Code. The skill owns the denied tools and Claude profile. Keep the requested Claude model in the skill, README and `panel.py` together. The helper chooses Codex and rechecks the pair at finish.
 
 ## Shinobi and Kagami
 
-Tengu's `make test-callers` runs the example against a trusted Shinobi checkout. Shinobi still runs it in CI and its Makefile pending [T5](../improve/IDEAS.md). The example imports `report.check_local`, `sources.repository`, `sources.selection` and `sources.read`. All experiment data lives in a temporary Git repository.
+Tengu's `make test-callers` runs the example against a trusted Shinobi checkout. The example belongs to Tengu. The example imports `report.check_local`, `sources.repository`, `sources.selection` and `sources.read`. All experiment data lives in a temporary Git repository.
 
 ```sh
 python3 -B examples/shinobi_reads.py ../shinobi/skills/shinobi/scripts
@@ -37,8 +33,8 @@ The reviewer receives the checked packet including pinned excerpts, never the wh
 
 ## Offline checks
 
-`make test-callers` links the current checkout and the following clones into a temporary family. It checks six Git pins, the Shinobi example and Kurama's real `doctor` and `optimize` with its simulated clients. It does not exercise the delivery pipeline. Update these pins and [CI](../.github/workflows/ci.yml) together after testing.
+`make test-callers` links the current checkout and the following clones into a temporary family. It checks six Git pins, the Shinobi example and Kurama’s `optimize` handoff without model clients. Move the Kurama branch pin after merge. It does not exercise the delivery pipeline. Update these pins and [CI](../.github/workflows/ci.yml) together after testing.
 
 | Shogun | Niten | Shinobi | Kagami | Kurama |
 | --- | --- | --- | --- | --- |
-| e6a372e | b346afa | 355d937 | a686267 | 1b0da77 |
+| e6a372e | b346afa | 355d937 | a686267 | cac8011 |

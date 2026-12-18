@@ -106,10 +106,8 @@ class TestTengu(unittest.TestCase):
         self.call("finish", error="Profile changed")
         run = self.call("start", self.parent)
         self.assertEqual(run["pair"]["codex"], "other")
-        self.env["TENGU_PAIR"] = subprocess.check_output([sys.executable, ROOT/"session.py", "--show"], text=True)
-        default = json.loads(self.env["TENGU_PAIR"])
-        self.assertIn("model: " + default["claude"], (ROOT/"skills/tengu/SKILL.md").read_text())
-        self.assertEqual(self.call("finish")["pair"], default)
+        self.assertIn("model: " + run["pair"]["claude"], (ROOT/"skills/tengu/SKILL.md").read_text())
+        self.assertEqual(run["pair"]["codex_effort"], "xhigh")
 
     def test_link(self):
         link = self.parent/"cc/skills/tengu"

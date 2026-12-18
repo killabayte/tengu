@@ -9,17 +9,11 @@ from audit import need
 
 
 def pair():
-    if "TENGU_PAIR" in os.environ:  # Kurama supplies the whole profile.
-        p = json.loads(os.environ["TENGU_PAIR"])
-        if p["claude_effort"] != "max" or p["codex_effort"] not in ("max", "ultra"):
-            raise ValueError("Invalid Kurama profile")
-        need(p, "claude")
-    else:
-        p = json.loads((Path(__file__).resolve().parents[3] / "frontier.json").read_text())
-        p.update(claude_effort="max", codex=os.getenv("TENGU_MODEL") or p["codex"],
-                 codex_effort=os.getenv("TENGU_EFFORT") or "max")
-        if p["codex_effort"] not in ("high", "xhigh", "max", "ultra"):
-            raise ValueError("Use high, xhigh, max or ultra for TENGU_EFFORT")
+    p = dict(claude="claude-fable-5-2", claude_effort="max",
+             codex=os.getenv("TENGU_MODEL") or "gpt-6.3-astra",
+             codex_effort=os.getenv("TENGU_EFFORT") or "max")
+    if p["codex_effort"] not in ("high", "xhigh", "max", "ultra"):
+        raise ValueError("Use high, xhigh, max or ultra for TENGU_EFFORT")
     need(p, "codex")
     return p
 

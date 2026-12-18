@@ -68,7 +68,7 @@ Each review has a private folder with `run.json`. A successful finish adds `repo
 | Records | `~/.local/state/tengu` | `TENGU_HOME` outside the clones |
 | Window | Last seven calendar days | Ask for a start date |
 
-Kurama's `optimize` supplies the model pair and efforts through `TENGU_PAIR`. Those settings take precedence. Check access before a review. The records show requested settings only.
+Kurama’s `optimize` shows how to start `/tengu` yourself. Check access before a review. The records show requested settings only.
 
 ## Data and safety
 
