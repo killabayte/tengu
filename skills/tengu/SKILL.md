@@ -1,6 +1,6 @@
 ---
 name: tengu
-description: Review the Kusanagi family for broken handoffs, useful changes and work to retire. Use /tengu for a weekly review. Proposals only.
+description: Review the six family projects (Shinobi, Shogun, Niten, Kagami, Kurama, Tengu) for broken handoffs, useful changes and work to retire. Use /tengu for a weekly review. Proposals only.
 model: claude-fable-5-2
 effort: max
 disallowed-tools: Edit Write NotebookEdit Agent Task
