@@ -1,6 +1,12 @@
 # Cycle 0 · Family alignment
 
-One implementer reviewed Tengu `9b18387` against the [five pinned siblings](../../../docs/integration.md). This is a local candidate. No private runs, live model calls or second reviewer.
+Astra 6.3 (`xhigh`) reviewed Tengu `9b18387` against the [five pinned siblings](../../../docs/integration.md) and implemented the result. Fable 5.2 (`xhigh`) reviewed it in two rounds and gave GO with no blocking finding; round 2 applied its ten notes. No private runs and no live model calls.
+
+| Record | Content |
+| --- | --- |
+| [BRIEF-R1.md](BRIEF-R1.md), [r1-astra.md](r1-astra.md) | The implementer's brief and account, with round 2 at the end |
+| [r1-fable.md](r1-fable.md) | Fable's review of round 1 and its check of round 2 |
+| [BRIEF-R2.md](BRIEF-R2.md) | The round-2 brief: Fable's notes to apply |
 
 ## What changed and why
 
@@ -17,11 +23,11 @@ One implementer reviewed Tengu `9b18387` against the [five pinned siblings](../.
 
 | Measure | Before | Candidate |
 | --- | ---: | ---: |
-| Four helper scripts, lines | 428 | 375 |
+| Four helper scripts, lines | 428 | 374 |
 | `session.py`, lines | 38 | 12 |
 | Installer and Shinobi example, lines | 90 | 90 |
 | Main test file, lines | 175 | 120 |
 | All tests including doubles and family check, lines | 190 | 175 |
-| Skill and packet, words | 1,330 | 1,011 |
+| Skill and packet, words | 1,330 | 1,013 |
 
 Count with `wc -l skills/tengu/scripts/*.py *.py examples/*.py tests/*.py` and `wc -w skills/tengu/*.md`. Follow Kagami's simplification after round 10. Fix plausible mistakes and leave contrived cases in T7.
