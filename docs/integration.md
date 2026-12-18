@@ -2,11 +2,7 @@
 
 ## Kurama
 
-`doctor` needs `tengu/frontier.json` and `tengu/session.py`. For `optimize`, Kurama reads one JSON object from `python3 tengu/session.py --show`.
-
-```json
-{"claude":"claude-fable-5-2","codex":"gpt-6.3-astra","claude_effort":"max","codex_effort":"max"}
-```
+`doctor` needs `tengu/frontier.json` and `tengu/session.py`. For `optimize`, Kurama reads one JSON object from `python3 tengu/session.py --show`: the two model IDs from `frontier.json` with `claude_effort` and `codex_effort` set to `max`.
 
 Kurama reads `skills/tengu/SKILL.md`, substitutes `${CLAUDE_SKILL_DIR}`, and launches Claude with this object in `TENGU_PAIR`. It allows public and local evidence only. Keep explicit instructions in the body. Kurama passes the file as text, so only its own CLI flags enforce tool restrictions. Its current flags deny Agent and Task.
 

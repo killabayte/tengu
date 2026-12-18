@@ -107,7 +107,7 @@ def main():
     try:
         print(dump(execute(parser.parse_args())), end="")
     except (ValueError, KeyError, OSError, TypeError, AttributeError, OverflowError, subprocess.SubprocessError) as exc:
-        parser.exit(2, f"tengu: {'Missing field ' if isinstance(exc, KeyError) else ''}{exc}\n")
+        parser.exit(2, f"tengu: {'Missing key ' if isinstance(exc, KeyError) else ''}{exc}\n")
 
 
 if __name__ == "__main__":

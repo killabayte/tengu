@@ -7,6 +7,8 @@ Astra 6.3 (`xhigh`) reviewed Tengu `9b18387` against the [five pinned siblings](
 | [BRIEF-R1.md](BRIEF-R1.md), [r1-astra.md](r1-astra.md) | The implementer's brief and account, with round 2 at the end |
 | [r1-fable.md](r1-fable.md) | Fable's review of round 1 and its check of round 2 |
 | [BRIEF-R2.md](BRIEF-R2.md) | The round-2 brief: Fable's notes to apply |
+| [p2-fable.md](p2-fable.md) | Pass 2: Fable's account as the implementer |
+| [BRIEF-P2.md](BRIEF-P2.md), [p2-astra.md](p2-astra.md) | Pass 2: Astra's review brief and verdict |
 
 ## What changed and why
 
@@ -40,7 +42,9 @@ Fable 5.2 walked one review from `start` to `finish` against the six clones with
 - **Veto prompt.** Codex now learns what the packet is, that only the excerpts are pinned, when to drop an idea and that `coverage` holds the gaps. No live turn has tested the wording.
 - **Report.** Two proposals ran together without a blank line, and the source, trade-off, check and rollback lines had no labels. Each heading now carries the cause key that `history` and the veto use. Claude reads `report.md` only. `result.json` repeats the excerpts from the preview.
 - **Cuts.** The 2 MB limit refused an honest citation of a large tracked file and guarded only a contrived one (T7). The `.tengu` path pattern matched nothing. `packet.md` no longer repeats the skill's sending and privacy rules.
-- **Messages.** A packet without a required key now gets `Missing field 'local'`, where it got `'local'`. An idea with local evidence and no trial gets a message that also fits an `add`.
+- **Messages.** A packet without a required key now gets `Missing key 'local'`, where it got `'local'`. An idea with local evidence and no trial gets a message that also fits an `add`.
 - **Left alone.** The trial and history rules, `--since` (T9), the `compare` command and the Shinobi example (T5), the profile check at finish and the Kurama bridge (T3).
 
 The four scripts went from 374 to 373 lines. Tests stayed at 175 lines and the skill and packet at 1,013 words. `make test` and `make test-callers` passed.
+
+Astra 6.3 (`xhigh`) reviewed pass 2 and gave GO with no blocking finding. Its three wording notes are applied: the Kurama section of `docs/integration.md` no longer repeats the model IDs, the README says "model" for what the skill sets per turn, and a missing key is reported as `Missing key`.

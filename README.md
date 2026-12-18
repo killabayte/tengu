@@ -25,7 +25,7 @@ claude --model claude-fable-5-2 --effort max
 
 > /tengu Review this week’s handoffs. Check repeated work first. Use the local clones and public sources only.
 
-The skill also requests this profile, but only for one turn that starts with `/tengu`. In plan mode or auto mode the session can keep its own model. Claude tells you when it runs on another model.
+The skill also requests this model, but only for a turn that starts with `/tengu`. In plan mode or auto mode the session can keep its own model. Claude tells you when it runs on another model.
 
 You can limit research to local files. Both hosted models still take part. Each review uses one Codex turn, even on a quiet week. Nothing runs on a schedule.
 
