@@ -1,9 +1,5 @@
 "use strict";
 
-const art = document.querySelector(".print img");
-art.addEventListener("error", () => { art.hidden = true; });
-if (art.complete && !art.naturalWidth) art.hidden = true;
-
 const frames = [...document.querySelectorAll(".frame")];
 const stages = document.querySelector("#stages");
 const back = document.querySelector("#back");

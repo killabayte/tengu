@@ -18,9 +18,9 @@ Start with the skill, keep the default pair at max, drop catalog ranking and rel
 
 `optimize` inserts the skill as plain text and denies only Agent and Task. Also deny Edit, Write and NotebookEdit in its Claude command. Check the flags and skill path substitution in `tests/provider.py`. Clear inherited `TENGU_*` in tests before exercising real helpers. A text prompt alone cannot enforce the tool list.
 
-## T5. Keep the read experiment reproducible (open, owner Shinobi)
+## T5. Run the read experiment in Tengu alone (open, owner Shinobi)
 
-Shinobi CI pins Tengu 9b18387. Move that pin after merge, run the same one-argument example and refresh the Murakumo references when moving to Kurama. Coordinate changes to the four imported functions with Tengu first. S16 already owns the decision on caching. Revisit only with evidence from real use.
+In a Shinobi pull request, remove the CI step and Makefile line that run `examples/shinobi_reads.py`. Tengu's `make test-callers` already runs it against a pinned Shinobi checkout. Adapt the example in Tengu when updating that pin. Shinobi S16 still owns the caching decision.
 
 ## T6. Check the cost of a quiet week (watch)
 

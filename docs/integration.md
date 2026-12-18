@@ -14,13 +14,13 @@ Tengu accepts a supplied pair with Claude at `max` and Codex at `max` or `ultra`
 
 ## Shinobi and Kagami
 
-Shinobi's CI and Makefile invoke this example. Use a trusted clone. It imports `report.check_local`, `sources.repository`, `sources.selection` and `sources.read`. All experiment data lives in a temporary Git repository.
+Tengu's `make test-callers` runs the example against a trusted Shinobi checkout. Shinobi still runs it in CI and its Makefile pending [T5](../improve/IDEAS.md). The example imports `report.check_local`, `sources.repository`, `sources.selection` and `sources.read`. All experiment data lives in a temporary Git repository.
 
 ```sh
 python3 -B examples/shinobi_reads.py ../shinobi/skills/shinobi/scripts
 ```
 
-The output is a `file_reads` trial for `compare`. It tests fresh validation after an edit. It measures neither runtime nor frequency. Keep the path and one-argument form. Kagami refers to `skills/tengu/targets.json` for membership. Each key names the clone under PARENT. Peers are research leads.
+The output is a `file_reads` trial for `compare`. It tests fresh validation after an edit. It measures neither runtime nor frequency. When updating the Shinobi pin, adapt the example here if those imports change. Kagami refers to `skills/tengu/targets.json` for membership. Each key names the clone under PARENT. Peers are research leads.
 
 ## Local review
 

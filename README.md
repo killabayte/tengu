@@ -4,7 +4,7 @@
 
 Tengu reviews the Kusanagi DevOps skills together. Claude looks for gaps between projects and work they could stop doing. Codex can veto each proposal. You decide what to take to the maintainers. Tengu never changes a project.
 
-[Interactive guide](https://killabayte.github.io/tengu/#walkthrough) · [Offline guide](site/index.html) · [Quick start](#quick-start) · [Settings](#settings) · [Integration](docs/integration.md)
+[Interactive guide](https://killabayte.github.io/tengu/#walkthrough) · [Offline guide](https://github.com/killabayte/tengu/archive/refs/heads/gh-pages.zip) · [Quick start](#quick-start) · [Settings](#settings) · [Integration](docs/integration.md)
 
 ## Quick start
 
@@ -17,7 +17,7 @@ python3 tengu/install.py
 
 The installer links `skills/tengu` under `~/.claude/skills` or `$CLAUDE_CONFIG_DIR/skills`. Keep the clone in place. To unlink it, run `python3 tengu/install.py --uninstall`.
 
-Open Claude Code in that folder and ask for a review.
+Open Claude Code in that folder. To keep the model and effort for the whole session, start it with `claude --model claude-fable-5-2 --effort max`.
 
 > /tengu Review this week’s handoffs. Check repeated work first. Use the local clones and public sources only.
 
@@ -50,7 +50,7 @@ For example, the [Shinobi trial](examples/shinobi_reads.py) cuts twelve reads of
 | No change | A short report explaining coverage and gaps. Missing clones get no proposals. |
 | Incomplete | A failed check or missing reviewer. No final result. |
 
-Each review has a private folder with `run.json`. A successful finish adds `report.md` and `result.json`. The report is in English. Claude summarizes it in your language. A repeat finish returns the saved result. For corrections, start a new review.
+Each review has a private folder with `run.json`. A successful finish adds `report.md` and `result.json`. The report is in English. Claude summarizes it in your language. A finished review is final. To redo it without suppressing repeated ideas, use a fresh `TENGU_HOME` or remove the original run folder before starting again.
 
 ## Settings
 
@@ -84,7 +84,8 @@ Kurama's `optimize` supplies the model pair and efforts through `TENGU_PAIR`. Th
 ## Development
 
 - `make test` runs offline. `make test-family` also runs `make test-callers` against five trusted sibling clones next to this checkout. Set `FAMILY=/path` to point elsewhere. All model clients are simulated.
-- Read the [packet](skills/tengu/packet.md) and [helper](skills/tengu/scripts/tengu.py). Open `site/index.html` locally for the guide.
+- Read the [packet](skills/tengu/packet.md) and [helper](skills/tengu/scripts/tengu.py).
 - To improve Tengu itself, run `/improve-tengu` in this checkout. Follow [the cycle](improve/README.md).
+- To preview the guide, run `python3 -m http.server 8000 --directory site` and open `http://localhost:8000/`. To publish the committed guide, run `make publish-site`. This updates `gh-pages`.
 
 [MIT license](LICENSE) · Font licenses for [DM Sans](site/assets/fonts/dm-sans-LICENSE.txt) and [Instrument Serif](site/assets/fonts/instrument-serif-LICENSE.txt)

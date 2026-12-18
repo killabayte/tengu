@@ -8,7 +8,6 @@ import re
 from collect import TARGETS, lines
 
 ACTIONS = ("add", "simplify", "remove", "replace")
-METRICS = {"tokens", "model_calls", "tool_calls", "seconds", "retries", "manual_steps", "prompt_bytes", "file_reads"}
 
 
 def need(row, key):
@@ -21,8 +20,6 @@ def need(row, key):
 def compare(sample):
     """Compare equivalent fixture runs with paired checks. Positive savings mean lower cost."""
     metric = need(sample, "metric")
-    if metric not in METRICS:
-        raise ValueError("Unsupported cost metric")
     trials = sample["pairs"]
     if not isinstance(trials, list) or not trials:
         raise ValueError("Missing paired trials")

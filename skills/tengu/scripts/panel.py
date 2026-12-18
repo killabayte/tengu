@@ -32,9 +32,9 @@ TEXT = {"type": "string"}
 DECISION = record(key=TEXT, decision=dict(type="string", enum=["keep", "drop"]), reason=TEXT)
 SCHEMA = record(coverage=TEXT, decisions=dict(type="array", items=DECISION))
 PROMPT = """Review this Kusanagi packet in English. Use only its data, never tools or delegation.
-Identify gaps even on an empty week. Decide once per key. Drop duplicates, weak or unsafe claims.
-Check both sides of handoffs, the owner's backlog, cheaper alternatives, trial controls, risk
-and rollback against the supplied excerpts. Do not invent evidence or add ideas.
+Return one decision for each entry in ideas and none for skipped. Flag gaps even if ideas is empty.
+Check claims against the supplied excerpts, trials and trade-offs. Assess controls and rollback.
+Drop weak or unsafe proposals. Do not invent evidence or add ideas.
 """
 
 
@@ -50,7 +50,9 @@ def challenge(result):
                "--ephemeral", "--json", "--model", p["codex"], "-c", 'web_search="disabled"',
                "-c", f'model_reasoning_effort="{p["codex_effort"]}"', "--output-schema", str(spec), "-o", str(out), "-"]
         run = subprocess.run(cmd, cwd=folder, input=PROMPT + json.dumps(result), capture_output=True,
-                             text=True, timeout=1800, check=True)
+                             text=True, timeout=1800)
+        if run.returncode:
+            raise ValueError("Codex failed: " + (run.stdout.strip() or run.stderr.strip())[-500:])
         events = [json.loads(line) for line in run.stdout.split("\n") if line.strip()]
         for event in events:
             item = event.get("item", event)

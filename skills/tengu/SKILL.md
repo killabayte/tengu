@@ -31,6 +31,6 @@ Read `history`, then the pinned revisions. A missing clone is a gap. Note tracke
 
 Choose one owner per cause. Compare doing nothing, removing a step, simplifying, replacing and adding. Preserve independent review, approval, privacy, compatibility and rollback. For removals test equivalent fixtures with and without the step, including a failure and a clean control, or prove retirement and no remaining consumers. Report measured cost separately from predicted impact. A synthetic saving alone says nothing about frequency.
 
-Read `${CLAUDE_SKILL_DIR}/packet.md`. Send JSON on stdin with a quoted heredoc to `preview RUN`. Inspect the excerpts, omissions and private scope. Correct errors before `finish RUN` with the same input format. Finish requires one independent Codex review even for zero ideas. On failure report incomplete and stop. Never retry for a different verdict.
+Read `${CLAUDE_SKILL_DIR}/packet.md`. Send JSON on stdin with a quoted heredoc to `preview RUN`. Inspect the excerpts, omissions and private scope. Correct errors, then run `finish RUN` in the background with the same input format. Wait for it to finish. The independent Codex review takes minutes even with zero ideas. On failure report incomplete and stop. Never retry for a different verdict.
 
 Read `report.md` and `result.json`. Show only surviving proposals in order of impact, with owner, evidence, trade-off, verification and rollback. Mention gaps and the report path. The user decides what to take to each maintainer's improvement cycle. Stop here.
