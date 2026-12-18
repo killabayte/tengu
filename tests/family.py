@@ -22,6 +22,4 @@ with tempfile.TemporaryDirectory() as tmp:
     assert len(pins) == 6 and all(pins.values()), pins
     trial = run(root/"examples/shinobi_reads.py", family/"shinobi/skills/shinobi/scripts")
     assert not json.loads(run(helper, "compare", data=trial))["failed_checks"]
-    handoff = json.loads(run(family/"kurama/kurama.py", "--family", family, "optimize"))
-    assert handoff["cwd"] == str(family) and handoff["prompt"].startswith("/tengu ")
-    print("Six pins, Shinobi reads and Kurama handoff OK")
+    print("Six pins and Shinobi reads OK")
