@@ -20,7 +20,7 @@ Start with the skill, keep the default pair at max, drop catalog ranking and rel
 
 ## T5. Run the read experiment in Tengu alone (open, owner Shinobi)
 
-In a Shinobi pull request, remove the CI step and Makefile line that run `examples/shinobi_reads.py`. Tengu's `make test-callers` already runs it against a pinned Shinobi checkout. Adapt the example in Tengu when updating that pin. Shinobi S16 still owns the caching decision.
+In a Shinobi pull request, remove the CI step and Makefile line that run `examples/shinobi_reads.py`. Tengu's `make test-callers` already runs it against a pinned Shinobi checkout. Adapt the example in Tengu when updating that pin. Shinobi S16 still owns the caching decision. After that, decide here whether the example and the `compare` command stay.
 
 ## T6. Check the cost of a quiet week (watch)
 
@@ -28,4 +28,12 @@ After five authorized reviews, count empty packets where Codex identified an act
 
 ## T7. Adversarial fixtures (deferred)
 
-Planted links, shell tricks and hostile Git objects are outside the honest-user model. Revisit only with a changed threat model or a reproduction in ordinary use.
+Planted links, shell tricks and hostile Git objects are outside the honest-user model. Revisit only with a changed threat model or a reproduction in ordinary use. Pass 2 removed the 2 MB limit on a cited file for this reason.
+
+## T8. Keep the review profile past one turn (watch)
+
+The skill sets the model, effort and denied tools for one turn that the user starts with `/tengu`. [Claude Code](https://code.claude.com/docs/en/skills) keeps the session's model when Claude starts the skill itself, and can keep it in plan mode or auto mode. The summary after the background veto can be a new turn. The README now opens the session with the profile, and the skill reports another model. After five reviews, count those that ran on another model. A forked skill context is untested.
+
+## T9. Start from the last reviewed commits (idea)
+
+`start` records a window of seven days and no code reads it. A late review gets no hint about older commits. Each result already holds the reviewed pins, so `start` could return them for `git log OLD..HEAD`. After five reviews, count those that started more than seven days after the previous one.

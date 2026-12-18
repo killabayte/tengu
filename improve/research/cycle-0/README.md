@@ -1,6 +1,6 @@
 # Cycle 0 · Family alignment
 
-Astra 6.3 (`xhigh`) reviewed Tengu `9b18387` against the [five pinned siblings](../../../docs/integration.md) and implemented the result. Fable 5.2 (`xhigh`) reviewed it in two rounds and gave GO with no blocking finding; round 2 applied its ten notes. No private runs and no live model calls.
+Astra 6.3 (`xhigh`) reviewed Tengu `9b18387` against the [five pinned siblings](../../../docs/integration.md) and implemented the result. Fable 5.2 (`xhigh`) reviewed it in two rounds and gave GO with no blocking finding; round 2 applied its ten notes. Fable then made one more pass as an implementer. No private runs and no live model calls.
 
 | Record | Content |
 | --- | --- |
@@ -23,7 +23,7 @@ Astra 6.3 (`xhigh`) reviewed Tengu `9b18387` against the [five pinned siblings](
 
 | Measure | Before | Candidate |
 | --- | ---: | ---: |
-| Four helper scripts, lines | 428 | 374 |
+| Four helper scripts, lines | 428 | 373 |
 | `session.py`, lines | 38 | 12 |
 | Installer and Shinobi example, lines | 90 | 90 |
 | Main test file, lines | 175 | 120 |
@@ -31,3 +31,16 @@ Astra 6.3 (`xhigh`) reviewed Tengu `9b18387` against the [five pinned siblings](
 | Skill and packet, words | 1,330 | 1,013 |
 
 Count with `wc -l skills/tengu/scripts/*.py *.py examples/*.py tests/*.py` and `wc -w skills/tengu/*.md`. Follow Kagami's simplification after round 10. Fix plausible mistakes and leave contrived cases in T7.
+
+## Pass 2 (Fable)
+
+Fable 5.2 walked one review from `start` to `finish` against the six clones with the simulated Codex, then changed what the walk and the open reservations showed. No paid calls and no sibling changes.
+
+- **Profile.** The skill's model applies only to a turn that the user starts with `/tengu`, and plan mode or auto mode can keep the session's model ([skills reference](https://code.claude.com/docs/en/skills)). The summary after the background veto can be a new turn. The quick start now opens Claude Code with the profile, and the skill reports another model in any turn (T8).
+- **Veto prompt.** Codex now learns what the packet is, that only the excerpts are pinned, when to drop an idea and that `coverage` holds the gaps. No live turn has tested the wording.
+- **Report.** Two proposals ran together without a blank line, and the source, trade-off, check and rollback lines had no labels. Each heading now carries the cause key that `history` and the veto use. Claude reads `report.md` only. `result.json` repeats the excerpts from the preview.
+- **Cuts.** The 2 MB limit refused an honest citation of a large tracked file and guarded only a contrived one (T7). The `.tengu` path pattern matched nothing. `packet.md` no longer repeats the skill's sending and privacy rules.
+- **Messages.** A packet without a required key now gets `Missing field 'local'`, where it got `'local'`. An idea with local evidence and no trial gets a message that also fits an `add`.
+- **Left alone.** The trial and history rules, `--since` (T9), the `compare` command and the Shinobi example (T5), the profile check at finish and the Kurama bridge (T3).
+
+The four scripts went from 374 to 373 lines. Tests stayed at 175 lines and the skill and packet at 1,013 words. `make test` and `make test-callers` passed.
