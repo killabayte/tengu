@@ -29,7 +29,7 @@ Run `python3 -B skills/tengu/scripts/tengu.py COMMAND` from this checkout. Succe
 | Command | Effect |
 | --- | --- |
 | `start PARENT [--since YYYY-MM-DD] [--private ALIAS ...]` | Save local HEADs, eligible paths, dates, aliases and requested models in RUN. Repeat the flag for each alias. |
-| `show RUN TARGET PATH FIRST LAST` | Read a pinned text range. See [collect.py](../skills/tengu/scripts/collect.py) for path and size limits. |
+| `show RUN TARGET PATH FIRST LAST` | Read a pinned text range. See [collect.py](../skills/tengu/scripts/collect.py) for the eligible paths. |
 | `history` | Last keep or veto per cause across completed reviews in this state folder |
 | `compare` | Summarize a paired trial from stdin |
 | `preview RUN` | Check a [packet](../skills/tengu/packet.md) from stdin locally |

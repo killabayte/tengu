@@ -6,7 +6,7 @@ import subprocess
 
 TARGETS = json.loads((Path(__file__).resolve().parents[1] / "targets.json").read_text("utf-8"))
 SOURCES = ("Makefile", ".json", ".md", ".py", ".sh", ".ts", ".js", ".go", ".rs", ".toml", ".yaml", ".yml")
-PRIVATE = re.compile(r"(^|/)(\.env|private|\.shogun|\.shinobi|\.tengu|\.ssh|\.aws|credentials|secrets?)([./]|$)", re.I)
+PRIVATE = re.compile(r"(^|/)(\.env|private|\.shogun|\.shinobi|\.ssh|\.aws|credentials|secrets?)([./]|$)", re.I)
 
 
 def git(root, *args):
@@ -43,8 +43,6 @@ def lines(run, target, path, start, end):
         raise ValueError("Select 1 to 160 lines")
     root = Path(run["parent"]) / target
     spec = info["sha"] + ":" + path
-    if int(git(root, "cat-file", "-s", spec)) > 2_000_000:
-        raise ValueError("File too large")
     body = git(root, "cat-file", "blob", spec).splitlines()
     if end > len(body):
         raise ValueError("Line outside pinned file")

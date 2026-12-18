@@ -99,7 +99,7 @@ def review(run, packet, history):
                 continue
             details["trial"] = dict(trial, cases=row["trial"]["pairs"])
         elif source["kind"] == "local" and (action != "add" or len(cited) < 2):
-            raise ValueError("Supply paired trials or cite retirement outside the fixture")
+            raise ValueError("Local evidence needs a trial, or lines from two projects for an add")
         elif action != "add":
             details["retirement_proof"] = need(row, "retirement_proof")
         ideas.append(dict(key=key, target=target, action=action, local=local, source=source, **details))
@@ -107,22 +107,22 @@ def review(run, packet, history):
 
 
 def markdown(result):
-    out = ["# Tengu · " + result["date"], ""]
+    out = ["# Tengu · " + result["date"]]
     if not result["ideas"]:
-        out.append("No changes recommended.")
+        out += ["", "No changes recommended."]
     for item in result["ideas"]:
         src = item["source"]
-        out += [f"## {item['target'].title()} · {item['action']}", "", item["change"], "", item["problem"], ""]
+        out += ["", f"## {item['key']} · {item['action']}", "", item["change"], "", item["problem"], ""]
         for c in item["local"]:
             pin = result["pins"][c["target"]][:10]
             out.append(f"- `{c['target']}@{pin} {c['path']}#L{c['start']}-L{c['end']}`")
-        out.append(f"- {src['mechanism']} ({src['date']}, {src['locator']})")
+        out.append(f"- Source: {src['mechanism']} ({src['date']}, {src['locator']})")
         if "trial" in item:
             t = item["trial"]
-            out.append(f"- Median saved {t['median_saved']:g} {t['metric']} over {t['pairs']} pairs. "
+            out.append(f"- Trial: median saved {t['median_saved']:g} {t['metric']} over {t['pairs']} pairs. "
                        f"Cost rose in {t['worse_cases']}.")
         fields = ("new_evidence", "retirement_proof", "tradeoff", "check", "rollback")
-        out += ["- " + item[k] for k in fields if k in item]
+        out += [f"- {k.replace('_', ' ').capitalize()}: {item[k]}" for k in fields if k in item]
     out += ["", "## Coverage", ""]
     for name, note in result["coverage"].items():
         out.append(f"- **{name.title()}** · {(result['pins'][name] or 'gap')[:10]} — {note}")

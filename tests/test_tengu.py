@@ -73,7 +73,7 @@ class TestTengu(unittest.TestCase):
         pairs[1].update(candidate_pass=True, after=4)
         self.assertFalse(self.call("preview")["ideas"])
         del self.idea["trial"]
-        self.call("preview", error="retirement")
+        self.call("preview", error="needs a trial")
 
     def test_independent_veto(self):
         self.assertTrue(self.call("preview")["ideas"])
