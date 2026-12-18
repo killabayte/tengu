@@ -10,17 +10,17 @@ The original five targets omitted the orchestrator. Include Kurama, let one prop
 
 Start with the skill, keep the default pair at max, drop catalog ranking and release polling. Replace repeated declarations in the packet with evidence and a single trade-off. Keep the trial checks, one independent veto, and histories of both keeps and drops. See [cycle 0](research/cycle-0/README.md).
 
-## T3. Retire the launch bridge (open, owner Kurama)
+## T3. Retire the launch bridge (candidate)
 
-`musubi/clients.py` and `musubi/cli.py` require `session.py --show`, `frontier.json` and `TENGU_PAIR`. Today's calls work. In Kurama's own change, move `optimize` to the native skill or pass the agreed profile directly. Preserve the public and local scope. Update `doctor`, the provider double and the documented pins together. Only then can Tengu remove the bridge.
+Kurama hands off to the native skill. Remove `session.py`, `frontier.json` and `TENGU_PAIR`. Check the prompt and family directory in `make test-callers`.
 
-## T4. Match the skill's denied tools (open, owner Kurama)
+## T4. Match the skill’s denied tools (candidate)
 
-`optimize` inserts the skill as plain text and denies only Agent and Task. Also deny Edit, Write and NotebookEdit in its Claude command. Check the flags and skill path substitution in `tests/provider.py`. Clear inherited `TENGU_*` in tests before exercising real helpers. A text prompt alone cannot enforce the tool list.
+Only the native skill starts the review. Kurama no longer pastes instructions or starts Claude. Both suites isolate their environment.
 
-## T5. Run the read experiment in Tengu alone (open, owner Shinobi)
+## T5. Run the read experiment in Tengu alone (Shinobi candidate)
 
-In a Shinobi pull request, remove the CI step and Makefile line that run `examples/shinobi_reads.py`. Tengu's `make test-callers` already runs it against a pinned Shinobi checkout. Adapt the example in Tengu when updating that pin. Shinobi S16 still owns the caching decision. After that, decide here whether the example and the `compare` command stay.
+Shinobi’s follow-up drops the duplicate job. Retain the trial here while Shinobi S16 tracks the measurement.
 
 ## T6. Check the cost of a quiet week (watch)
 

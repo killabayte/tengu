@@ -22,7 +22,7 @@ Use only material approved for both providers. Default to local clones and publi
 
 Read `history`, then the pinned revisions. A missing clone is a gap. Note tracked edits and known differences from upstream. Use `show RUN TARGET PATH FIRST LAST` for decisive lines. Inspect recent changes, tests and integration notes on both sides of each affected handoff.
 
-- Read each member's `improve/IDEAS.md` and latest `improve/LEDGER.md` where present. Check adopted changes against their predictions. Open only relevant cycle research for disputed evidence or a rejection condition. For Kurama use its design, callers and tests while it lacks a cycle.
+- Read each member's `improve/IDEAS.md` and latest `improve/LEDGER.md` where present. Check adopted changes against their predictions. Open only relevant cycle research for disputed evidence or a rejection condition.
 - Group by cause across history, backlogs and authorized issues. Withhold known, shipped or vetoed ideas unless new evidence changes the decision. Respect the owner's reopen condition. A new measurement on an open idea belongs with that idea.
 - For each target check both missing capabilities and work to retire. Trace Shinobi evidence through Shogun approval, Niten review and Kagami acceptance. Check Kurama's routing, recovery and budgets. Check Tengu's own repeats, missed failures and cost.
 - Use `targets.json` beside this file for focus and starting peers. Search the web when allowed. Open primary sources, compare dates, versions and failure cases, and look beyond the list when needed. A release alone proves no benefit. Never run downloaded code. Record gaps.
