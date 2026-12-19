@@ -3,7 +3,7 @@ name: tengu
 description: Review the seven family projects (Shinobi, Shogun, Niten, Kagami, Kurama, Omokage, Tengu) for broken handoffs, useful changes and work to retire. Use /tengu for a weekly review. Proposals only.
 model: claude-fable-5-2
 effort: max
-disallowed-tools: Edit Write NotebookEdit Agent Task
+disallowed-tools: Edit Write NotebookEdit Agent
 ---
 
 # Tengu
