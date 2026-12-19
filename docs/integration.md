@@ -29,12 +29,14 @@ Run `python3 -B skills/tengu/scripts/tengu.py COMMAND` from this checkout. Succe
 
 The reviewer receives the checked packet including pinned excerpts, never the whole history. The helper requests a tool-free ephemeral turn and rejects tool events, reported reroutes and incomplete verdicts. This checks events after the call. Global instructions can still influence the reviewer. Run only with trusted clients and approved data.
 
-**Moving from 9b18387.** Start Claude Code and use `/tengu` directly. The old launcher, `--config` and `start --feeds` are gone. Start fresh for the six-member packet. Existing completed results still count. `history` now returns concise decisions.
+**Moving from 9b18387.** Start Claude Code and use `/tengu` directly. The old launcher, `--config` and `start --feeds` are gone. Start fresh for the seven-member packet. Existing completed results still count. `history` now returns concise decisions.
+
+**Omokage as the seventh target.** A review that started with six targets stops with `Targets changed`. Start a fresh review. Completed results still count.
 
 ## Offline checks
 
-`make test-callers` links the current checkout and the following clones into a temporary family. It checks six Git pins and the Shinobi example without model clients. It does not exercise the delivery pipeline. Update these pins and [CI](../.github/workflows/ci.yml) together after testing.
+`make test-callers` links the current checkout and the following clones into a temporary family. It checks seven Git pins and the Shinobi example without model clients. It does not exercise the delivery pipeline. Update these pins and [CI](../.github/workflows/ci.yml) together after testing.
 
-| Shogun | Niten | Shinobi | Kagami | Kurama |
-| --- | --- | --- | --- | --- |
-| 8659c37 | 8e90803 | 4145a02 | d493b18 | de321b6 |
+| Shogun | Niten | Shinobi | Kagami | Kurama | Omokage |
+| --- | --- | --- | --- | --- | --- |
+| 8659c37 | 8e90803 | 4145a02 | d493b18 | de321b6 | 55ab749 |

@@ -25,7 +25,7 @@ def record(**fields):
 TEXT = {"type": "string"}
 DECISION = record(key=TEXT, decision=dict(type="string", enum=["keep", "drop"]), reason=TEXT)
 SCHEMA = record(coverage=TEXT, decisions=dict(type="array", items=DECISION))
-PROMPT = """You are the independent reviewer of this packet: a weekly review of six DevOps skill projects that hand
+PROMPT = """You are the independent reviewer of this packet: a weekly review of seven DevOps skill projects that hand
 work to each other. Answer in English. Use only the packet, never tools or delegation. The helper pinned each excerpt
 from Git. The rest is the author's claim: check it against the excerpts and trials. Return one decision for each entry
 in ideas and none for skipped. Drop an idea when its evidence, controls or rollback are weak, it is unsafe, or a

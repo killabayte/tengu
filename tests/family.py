@@ -12,14 +12,14 @@ siblings = Path(sys.argv[1]).resolve()
 with tempfile.TemporaryDirectory() as tmp:
     family = Path(tmp).resolve()
     (family/"tengu").symlink_to(root)
-    for name in ("shogun", "niten", "shinobi", "kagami", "kurama"):
+    for name in ("shogun", "niten", "shinobi", "kagami", "kurama", "omokage"):
         (family/name).symlink_to(siblings/name)
     env = dict(PATH=os.environ["PATH"], PYTHONDONTWRITEBYTECODE="1",
                TMPDIR=tmp, TENGU_HOME=str(family/"runs"), HOME=tmp)
     def run(*args, data=b""):
         return subprocess.check_output([sys.executable, *args], input=data, env=env)
     pins = json.loads(run(helper, "start", family))["pins"]
-    assert len(pins) == 6 and all(pins.values()), pins
+    assert len(pins) == 7 and all(pins.values()), pins
     trial = run(root/"examples/shinobi_reads.py", family/"shinobi/skills/shinobi/scripts")
     assert not json.loads(run(helper, "compare", data=trial))["failed_checks"]
-    print("Six pins and Shinobi reads OK")
+    print("Seven pins and Shinobi reads OK")

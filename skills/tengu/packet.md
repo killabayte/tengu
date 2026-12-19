@@ -2,7 +2,7 @@
 
 Send one English JSON object on stdin to `preview RUN`, then to `finish RUN`. The Tengu clone’s `examples/packet.json` is synthetic. Shinobi already tracks that idea as S16.
 
-- `coverage` maps each of `shinobi`, `shogun`, `niten`, `kagami`, `kurama`, `tengu` to one short note. Name the capability and cost checked, the relevant backlog or peer, and any limits. For a missing clone give the reason.
+- `coverage` maps each of `shinobi`, `shogun`, `niten`, `kagami`, `kurama`, `omokage`, `tengu` to one short note. Name the capability and cost checked, the relevant backlog or peer, and any limits. For a missing clone give the reason.
 - `ideas` is a list of new, worthwhile proposals. Use `[]` when none qualify.
 
 | Field per idea | What to send |

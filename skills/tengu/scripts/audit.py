@@ -68,7 +68,7 @@ def citations(run, locations):
 
 def review(run, packet, history):
     if set(packet["coverage"]) != set(TARGETS) or not isinstance(packet["ideas"], list):
-        raise ValueError("Cover all six targets and supply a list of ideas")
+        raise ValueError("Cover all seven targets and supply a list of ideas")
     pins = {k: v.get("sha") for k, v in run["targets"].items()}
     coverage = {name: need(packet["coverage"], name) for name in TARGETS}
     ideas, skipped, seen = [], [], set()

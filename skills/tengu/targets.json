@@ -43,5 +43,13 @@
       "langchain-ai/langgraph",
       "temporalio/sdk-python"
     ]
+  },
+  "omokage": {
+    "focus": "Reviewed project memory, per-reader context limits, freshness and revocation",
+    "peers": [
+      "mem0ai/mem0",
+      "letta-ai/letta",
+      "getzep/graphiti"
+    ]
   }
 }

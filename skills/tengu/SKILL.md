@@ -1,6 +1,6 @@
 ---
 name: tengu
-description: Review the six family projects (Shinobi, Shogun, Niten, Kagami, Kurama, Tengu) for broken handoffs, useful changes and work to retire. Use /tengu for a weekly review. Proposals only.
+description: Review the seven family projects (Shinobi, Shogun, Niten, Kagami, Kurama, Omokage, Tengu) for broken handoffs, useful changes and work to retire. Use /tengu for a weekly review. Proposals only.
 model: claude-fable-5-2
 effort: max
 disallowed-tools: Edit Write NotebookEdit Agent Task
@@ -24,7 +24,7 @@ Read `history`, then the pinned revisions. A missing clone is a gap. Note tracke
 
 - Read each member's `improve/IDEAS.md` and latest `improve/LEDGER.md` where present. Check adopted changes against their predictions. Open only relevant cycle research for disputed evidence or a rejection condition.
 - Group by cause across history, backlogs and authorized issues. Withhold known, shipped or vetoed ideas unless new evidence changes the decision. Respect the owner's reopen condition. A new measurement on an open idea belongs with that idea.
-- For each target check both missing capabilities and work to retire. Trace Shinobi evidence through Shogun approval, Niten review and Kagami acceptance. Check Kurama's routing, recovery and budgets. Check Tengu's own repeats, missed failures and cost.
+- For each target check both missing capabilities and work to retire. Trace Shinobi evidence through Shogun approval, Niten review and Kagami acceptance. Check Kurama's routing, recovery and budgets. Check Omokage's packet limits for each reader, its freshness check and revocation. Read its code and documents only, never a memory store, a packet file or a key. Check Tengu's own repeats, missed failures and cost.
 - Use `targets.json` beside this file for focus and starting peers. Search the web when allowed. Open primary sources, compare dates, versions and failure cases, and look beyond the list when needed. A release alone proves no benefit. Never run downloaded code. Record gaps.
 
 ## 3. Challenge the smallest useful change
