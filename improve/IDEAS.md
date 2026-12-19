@@ -24,7 +24,7 @@ Shinobi’s follow-up drops the duplicate job. Retain the trial here while Shino
 
 ## T6. Check the cost of a quiet week (watch)
 
-After five authorized reviews, count empty packets where Codex identified an actionable omission. Compare effort and cost before considering a cheaper profile. The independent veto stays mandatory.
+After five authorized reviews, count empty packets where Codex identified an actionable omission. Compare effort and cost before considering a cheaper profile. The independent veto stays mandatory. First data, 2026-12-19: two reviews of the same seven commits had no ideas. Both Codex replies said that a packet without ideas carries no excerpts, so the coverage notes cannot be checked.
 
 ## T7. Adversarial fixtures (deferred)
 
@@ -32,12 +32,16 @@ Planted links, shell tricks and hostile Git objects are outside the honest-user 
 
 ## T8. Keep the review profile past one turn (watch)
 
-The skill sets the model, effort and denied tools for one turn that the user starts with `/tengu`. [Claude Code](https://code.claude.com/docs/en/skills) keeps the session's model when Claude starts the skill itself, and can keep it in plan mode or auto mode. The summary after the background veto can be a new turn. The README now opens the session with the profile, and the skill reports another model. After five reviews, count those that ran on another model. A forked skill context is untested.
+The skill sets the model, effort and denied tools for one turn that the user starts with `/tengu`. [Claude Code](https://code.claude.com/docs/en/skills) keeps the session's model when Claude starts the skill itself, and can keep it in plan mode or auto mode. The summary after the background veto can be a new turn. The README now opens the session with the profile, and the skill reports another model. After five reviews, count those that ran on another model. A forked skill context is untested. First data, 2026-12-19: one of two reviews ran on another model, because a request in words started it and the skill set no model.
 
 ## T9. Start from the last reviewed commits (idea)
 
-`start` records a window of seven days and no code reads it. A late review gets no hint about older commits. Each result already holds the reviewed pins, so `start` could return them for `git log OLD..HEAD`. After five reviews, count those that started more than seven days after the previous one.
+`start` records a window of seven days and no code reads it. A late review gets no hint about older commits. Each result already holds the reviewed pins, so `start` could return them for `git log OLD..HEAD`. After five reviews, count those that started more than seven days after the previous one. First data, 2026-12-19: a second review started 21 minutes after the first report, on the same commits, and `start` did not say that they were already reviewed. Count such repeats too.
 
 ## T10. Review Omokage as the seventh target (done)
 
 The owner made Omokage a member of the weekly review. `targets.json` lists it with its focus and three memory peers. The packet, the skill, the caller check and CI cover seven pins. Tengu reads the Omokage clone only, never a store or a packet. A review that started with six targets needs a fresh start. Check after five reviews that the Omokage coverage notes name a real limit.
+
+## T11. Name the tool that stops a review (done, Codex 0.178 follow-up)
+
+From Codex 0.178.0-alpha.5 a call of a tool that has no item type of its own arrives as `tool_call` with the tool's name, and `gpt-6.3-astra` in Code Mode runs every command through the tool `exec`. The reviewer's turn stays free of tools, so every `tool_call` stops the review, as a command did before. The error of `finish` now names the item type and the tool. Open for the owner: a note (`send_message_to_user_async`) and a wait (`sleep`) read nothing, and they also stop the review. No review sent one. After five reviews, count the stops by tool name before allowing any tool.

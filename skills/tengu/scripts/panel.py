@@ -54,7 +54,8 @@ def challenge(result):
             if event["type"] == "turn.failed" or (item["type"] == "error" and "reroute" in str(item).lower()):
                 raise ValueError("Codex failed or switched models")
             if "item" in event and item["type"] not in ("reasoning", "agent_message", "todo_list", "error"):
-                raise ValueError("Codex used a tool during review")
+                used = f"{item['type']} {item.get('tool', '')}".strip()[:80]  # A tool_call item names its tool.
+                raise ValueError("Codex used a tool during review: " + used)
         if not events or events[-1]["type"] != "turn.completed":
             raise ValueError("Incomplete Codex turn")
         response = json.loads(out.read_text())
