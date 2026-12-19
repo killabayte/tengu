@@ -7,7 +7,8 @@ import sys
 
 args = sys.argv
 assert all(x in args for x in ("--json", "--ephemeral", "read-only", "--ignore-user-config",
-                               "multi_agent", "multi_agent_v2", 'web_search="disabled"'))
+                               "multi_agent", "multi_agent_v2", "apps", "agents.enabled=false",
+                               'web_search="disabled"'))
 packet = json.loads(sys.stdin.read().split("\n")[-1])
 profile = packet["pair"]
 assert profile["codex"] in args and f'model_reasoning_effort="{profile["codex_effort"]}"' in args
