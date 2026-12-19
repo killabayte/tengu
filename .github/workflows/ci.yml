@@ -60,7 +60,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: killabayte/omokage
-          ref: 55ab7494030b2a285b38491166b29901bbbe3b2e  # OMOKAGE_PIN
+          ref: 7d2cb533fbc5eb7488bf1b0a096f8da9f295818f  # OMOKAGE_PIN
           path: omokage
           persist-credentials: false
       - run: make test-callers
