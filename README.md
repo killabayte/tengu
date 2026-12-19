@@ -8,7 +8,7 @@ Tengu reviews the seven DevOps skills of the family together. Claude looks for g
 
 ## Quick start
 
-Use macOS or Linux, Git, Python 3.9 or later and signed-in Claude Code and Codex clients. From the folder containing your trusted family clones, run
+Use macOS or Linux, Git, Python 3.9 or later and signed-in Claude Code and Codex clients, with Codex 0.145 or later. From the folder containing your trusted family clones, run
 
 ```sh
 git clone https://github.com/killabayte/tengu.git
@@ -74,7 +74,7 @@ Check access before a review. The records show requested settings only.
 
 - Use trusted clones without credentials. Tengu reads committed files, flags tracked edits and reports gaps. It never fetches, edits a target, commits or opens an issue. The skill still needs shell access.
 - Public searches use public terms. Private evidence needs explicit scope and a neutral alias. Approve only material both providers may receive. Aliases do no redaction. Keep separate state folders for different audiences.
-- Runs hold plain text, including cited excerpts. Keep them private. Codex runs from a temporary folder with a read-only sandbox, web search and delegation disabled. Review the [limits](docs/integration.md) before sharing evidence.
+- Runs hold plain text, including cited excerpts. Keep them private. Codex runs from a temporary folder with a read-only sandbox, and with web search, delegation and the apps of your Codex account disabled. Review the [limits](docs/integration.md) before sharing evidence.
 
 ## The family
 

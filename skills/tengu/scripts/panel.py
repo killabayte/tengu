@@ -40,10 +40,13 @@ def challenge(result):
     with tempfile.TemporaryDirectory() as folder:
         spec, out = Path(folder)/"schema.json", Path(folder)/"out.json"
         spec.write_text(json.dumps(SCHEMA))
+        # No app of the user's Codex account: a call that only reads would run with no approval. No agent tool:
+        # `agents.enabled`, because a model can bring those tools although both feature flags are off.
         cmd = [os.getenv("TENGU_CODEX") or "codex", "--disable", "multi_agent", "--disable", "multi_agent_v2",
-               "exec", "--sandbox", "read-only", "--ignore-user-config", "--skip-git-repo-check",
+               "--disable", "apps", "exec", "--sandbox", "read-only", "--ignore-user-config", "--skip-git-repo-check",
                "--ephemeral", "--json", "--model", p["codex"], "-c", 'web_search="disabled"',
-               "-c", f'model_reasoning_effort="{p["codex_effort"]}"', "--output-schema", str(spec), "-o", str(out), "-"]
+               "-c", "agents.enabled=false", "-c", f'model_reasoning_effort="{p["codex_effort"]}"',
+               "--output-schema", str(spec), "-o", str(out), "-"]
         run = subprocess.run(cmd, cwd=folder, input=PROMPT + json.dumps(result), capture_output=True,
                              text=True, timeout=1800)
         if run.returncode:
