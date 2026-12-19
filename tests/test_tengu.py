@@ -78,7 +78,7 @@ class TestTengu(unittest.TestCase):
     def test_independent_veto(self):
         self.assertTrue(self.call("preview")["ideas"])
         self.assertFalse(self.call("history"))
-        for decision, error in (("bad", "verdict"), ("tool", "tool")):
+        for decision, error in (("bad", "verdict"), ("tool", "review: tool_call exec")):
             self.env["DECISION"] = decision
             self.call("finish", error=error)
             self.assertFalse((Path(self.run_dir)/"result.json").exists())

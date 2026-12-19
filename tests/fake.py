@@ -13,7 +13,7 @@ profile = packet["pair"]
 assert profile["codex"] in args and f'model_reasoning_effort="{profile["codex_effort"]}"' in args
 choice = os.getenv("DECISION", "keep")
 if choice == "tool":
-    print(json.dumps(dict(type="item.started", item=dict(type="command_execution"))))
+    print(json.dumps(dict(type="item.started", item=dict(type="tool_call", tool="exec"))))
     choice = "keep"
 rows = [dict(key=i["key"], decision=choice, reason="fixture") for i in packet["ideas"]]
 Path(args[args.index("-o")+1]).write_text(json.dumps(dict(coverage="Checked.", decisions=rows)))
