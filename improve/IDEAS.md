@@ -37,3 +37,7 @@ The skill sets the model, effort and denied tools for one turn that the user sta
 ## T9. Start from the last reviewed commits (idea)
 
 `start` records a window of seven days and no code reads it. A late review gets no hint about older commits. Each result already holds the reviewed pins, so `start` could return them for `git log OLD..HEAD`. After five reviews, count those that started more than seven days after the previous one.
+
+## T10. Review Omokage as the seventh target (done)
+
+The owner made Omokage a member of the weekly review. `targets.json` lists it with its focus and three memory peers. The packet, the skill, the caller check and CI cover seven pins. Tengu reads the Omokage clone only, never a store or a packet. A review that started with six targets needs a fresh start. Check after five reviews that the Omokage coverage notes name a real limit.

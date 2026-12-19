@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local, read-only review of the six family projects. Write only private review state."""
+"""Local, read-only review of the seven family projects. Write only private review state."""
 import argparse
 from datetime import date, timedelta
 import fcntl

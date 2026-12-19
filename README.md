@@ -2,7 +2,7 @@
 
 # Tengu
 
-Tengu reviews the six DevOps skills of the family together. Claude looks for gaps between projects and work they could stop doing. Codex can veto each proposal. You decide what to take to the maintainers. Tengu never changes a project.
+Tengu reviews the seven DevOps skills of the family together. Claude looks for gaps between projects and work they could stop doing. Codex can veto each proposal. You decide what to take to the maintainers. Tengu never changes a project.
 
 [Interactive guide](https://killabayte.github.io/tengu/#walkthrough) · [Offline guide](https://github.com/killabayte/tengu/archive/refs/heads/gh-pages.zip) · [Quick start](#quick-start) · [Settings](#settings) · [Integration](docs/integration.md)
 
@@ -33,7 +33,7 @@ You can limit research to local files. Both hosted models still take part. Each 
 
 ```mermaid
 flowchart TD
-    A["Pin the six local commits"] --> B["Read history and member decisions"]
+    A["Pin the seven local commits"] --> B["Read history and member decisions"]
     B --> C["Trace handoffs and check peers"]
     C --> D["Preview evidence and trials"]
     D --> E{"Independent Codex review"}
@@ -85,11 +85,12 @@ Check access before a review. The records show requested settings only.
 | [Niten](https://github.com/killabayte/niten) | Implement: Opus builds each stage, Astra reviews it |
 | [Kagami](https://github.com/killabayte/kagami) | Independent acceptance of the finished change |
 | [Kurama](https://github.com/killabayte/kurama) | Runs the whole chain, with your approval of the plan |
+| [Omokage](https://github.com/killabayte/omokage) | Reviewed project memory with limited context per skill |
 | **Tengu** | Periodic review of all of the above |
 
 ## Development
 
-- `make test` runs offline. `make test-family` also runs `make test-callers` against five trusted sibling clones next to this checkout. Set `FAMILY=/path` to point elsewhere. All model clients are simulated.
+- `make test` runs offline. `make test-family` also runs `make test-callers` against six trusted sibling clones next to this checkout. Set `FAMILY=/path` to point elsewhere. All model clients are simulated.
 - Read the [packet](skills/tengu/packet.md) and [helper](skills/tengu/scripts/tengu.py).
 - To improve Tengu itself, run `/improve-tengu` in this checkout. Follow [the cycle](improve/README.md).
 - To preview the guide, run `python3 -m http.server 8000 --directory site` and open `http://localhost:8000/`. To publish the committed guide, run `make publish-site`. This updates `gh-pages`.

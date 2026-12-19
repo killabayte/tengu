@@ -57,5 +57,11 @@ jobs:
           ref: de321b6a4caf0d0af7d30938db34fb87fc5745ad
           path: kurama
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: killabayte/omokage
+          ref: 7d2cb533fbc5eb7488bf1b0a096f8da9f295818f  # OMOKAGE_PIN
+          path: omokage
+          persist-credentials: false
       - run: make test-callers
         working-directory: tengu
