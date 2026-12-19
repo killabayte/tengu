@@ -11,3 +11,7 @@ Append one entry per cycle. Keep the date, base, outcome, cause and idea IDs, pr
 ## Kurama follow-up · 2026-12-18 (candidate)
 
 T3–T5 on 22a5ae9. Kurama cac8011 now returns a native handoff. Retire the bridge, preserve the profile check and keep the Shinobi experiment here. Seven tests, the read trial, six pins and the native handoff passed. Move the Kurama branch pin after merge. No live calls.
+
+## Release 1.0.0 · 2026-12-19 (merged)
+
+Base `192b7bc`. Cycle 0 and the Kurama follow-up (T3–T5) merged. Later merges: the family sync, no caller check of Kurama's `optimize`, and Omokage as the seventh target (T10). Cause of this entry: the pre-release review of the family by Fable 5.2 and Astra 6.3, which found no defect in Tengu. Change: the skill no longer denies `Task`, an alias of `Agent`; T1–T5 carry their merged status. Zero private reviews read, zero paid calls. Evidence: `make test` and `make test-callers` with seven pins. Next check: as in cycle 0.

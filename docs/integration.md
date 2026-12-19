@@ -39,4 +39,4 @@ The reviewer receives the checked packet including pinned excerpts, never the wh
 
 | Shogun | Niten | Shinobi | Kagami | Kurama | Omokage |
 | --- | --- | --- | --- | --- | --- |
-| 8659c37 | 8e90803 | 4145a02 | d493b18 | de321b6 | 7d2cb53 |
+| 27ab7a9 | e03879c | cf2015c | b13b404 | ad59dec | d6be38e |

@@ -2,23 +2,23 @@
 
 Use one T number per cause. Keep the owner, status, evidence and next check. A candidate is local until merged. Sibling work belongs in separate pull requests.
 
-## T1. Check both ends of a handoff (candidate 0)
+## T1. Check both ends of a handoff (done, cycle 0)
 
 The original five targets omitted the orchestrator. Include Kurama, let one proposal cite multiple pins, and check the members' decisions first. Shinobi S16 already holds the old example. Check for duplicate proposals after five reviews.
 
-## T2. Reduce weekly overhead (candidate 0)
+## T2. Reduce weekly overhead (done, cycle 0)
 
 Start with the skill, keep the default pair at max, drop catalog ranking and release polling. Replace repeated declarations in the packet with evidence and a single trade-off. Keep the trial checks, one independent veto, and histories of both keeps and drops. See [cycle 0](research/cycle-0/README.md).
 
-## T3. Retire the launch bridge (candidate)
+## T3. Retire the launch bridge (done, Kurama follow-up)
 
-Kurama hands off to the native skill. Remove `session.py`, `frontier.json` and `TENGU_PAIR`. Kurama 1.1.0 removed `optimize` (Kurama R16), so `make test-callers` no longer calls Kurama.
+Kurama handed off to the native skill, so `session.py`, `frontier.json` and `TENGU_PAIR` went. Kurama 1.1.0 then removed `optimize` (Kurama R16): the user starts `/tengu`, and `make test-callers` no longer calls Kurama.
 
-## T4. Match the skill’s denied tools (candidate)
+## T4. Match the skill’s denied tools (done, Kurama follow-up)
 
 Only the native skill starts the review. Kurama no longer pastes instructions or starts Claude. Both suites isolate their environment.
 
-## T5. Run the read experiment in Tengu alone (Shinobi candidate)
+## T5. Run the read experiment in Tengu alone (done, Kurama follow-up)
 
 Shinobi’s follow-up drops the duplicate job. Retain the trial here while Shinobi S16 tracks the measurement.
 
