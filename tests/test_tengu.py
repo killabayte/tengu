@@ -124,7 +124,9 @@ class TestTengu(unittest.TestCase):
         self.call("finish", error="Profile changed")
         run = self.call("start", self.parent)
         self.assertEqual(run["pair"]["codex"], "other")
-        self.assertIn("model: " + run["pair"]["claude"], (ROOT/"skills/tengu/SKILL.md").read_text())
+        head = (ROOT/"skills/tengu/SKILL.md").read_text().split("---")[1].splitlines()
+        self.assertIn("model: " + run["pair"]["claude"], head)
+        self.assertIn("disable-model-invocation: true", head)  # the most expensive skill starts with `/tengu` only
         self.assertEqual(run["pair"]["codex_effort"], "xhigh")
 
     def test_link(self):
