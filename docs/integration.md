@@ -2,7 +2,7 @@
 
 ## Kurama
 
-Kurama does not start Tengu. The user starts `/tengu` in Claude Code from the family folder. The skill owns the denied tools and Claude profile. Keep the requested Claude model in the skill, README and `panel.py` together. The helper chooses Codex and rechecks the pair at finish.
+Kurama does not start Tengu. The user starts `/tengu` in Claude Code from the family folder. The skill sets `disable-model-invocation`, so Claude does not start it on its own. The skill owns the denied tools and Claude profile. Keep the requested Claude model in the skill, README and `panel.py` together. The helper chooses Codex and rechecks the pair at finish.
 
 ## Shinobi and Kagami
 
