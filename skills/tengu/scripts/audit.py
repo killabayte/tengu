@@ -17,6 +17,9 @@ def need(row, key):
     return val.strip()
 
 
+PAIR = ("case", "before", "after", "baseline_pass", "candidate_pass")
+
+
 def compare(sample):
     """Compare equivalent fixture runs with paired checks. Positive savings mean lower cost."""
     metric = need(sample, "metric")
@@ -97,7 +100,8 @@ def review(run, packet, history):
             if trial["failed_checks"] or (action in ("remove", "simplify") and trial["median_saved"] <= 0):
                 skipped.append([key, "failed comparison"])
                 continue
-            details["trial"] = dict(trial, cases=row["trial"]["pairs"])
+            # Only the documented fields of a pair go on, with the values that `compare` has checked.
+            details["trial"] = dict(trial, cases=[{k: pair[k] for k in PAIR} for pair in row["trial"]["pairs"]])
         elif source["kind"] == "local" and (action != "add" or len(cited) < 2):
             raise ValueError("Local evidence needs a trial, or lines from two projects for an add")
         elif action != "add":

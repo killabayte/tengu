@@ -17,6 +17,6 @@ Send one English JSON object on stdin to `preview RUN`, then to `finish RUN`. Th
 
 Use `add` for a handoff mismatch fix. Local evidence needs a `trial` unless pinned lines in two projects demonstrate the addition. For a simplification, removal or replacement, supply a trial or cite public or private retirement evidence with `retirement_proof` covering the old purpose, remaining guarantees and absence of consumers.
 
-A `trial` is an object with a `metric` name and `pairs`. Each pair has a unique `case`, nonnegative `before` and `after` costs and boolean `baseline_pass` and `candidate_pass`. Use the same tasks, settings and checks on both sides. Report failed checks too. They withhold the idea. Removal and simplification also need positive median savings.
+A `trial` is an object with a `metric` name and `pairs`. Each pair has a unique `case`, nonnegative `before` and `after` costs and boolean `baseline_pass` and `candidate_pass`. Only these five fields go on. Use the same tasks, settings and checks on both sides. Report failed checks too. They withhold the idea. Removal and simplification also need positive median savings.
 
 The helper checks structure, dates, lines and numbers. You and Codex judge the rest. The preview lists withheld causes in `skipped`.
