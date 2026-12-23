@@ -54,6 +54,6 @@ A live listing with Kagami's flags, which Tengu's reviewer shares apart from `--
 
 The helper checked the pairs of a trial field by field and then forwarded them whole. A field that the packet format does not know, such as a local path or a log from a measurement export, went into the preview, to Codex and into the saved result. The outgoing pairs are now built from the five documented fields, with the values that `compare` has checked. Another field of a pair is dropped, not refused, so a trial that an export wrote with more columns still works. The output of the `compare` command is as it was.
 
-## T14. A review starts with `/tengu` only (done, issue #10)
+## T14. A review requires an explicit `/tengu` (done, issue #10)
 
 Tengu is the most expensive skill of the family: Claude Fable at effort `max` and one Codex call at `max`. Claude could start it on its own from a request in plain words. The header now sets `disable-model-invocation: true`, as Kurama, Omokage and `/add-skill` do. By the documentation of Claude Code, Claude then cannot start the skill on its own and does not see its description, and `/tengu` runs it as before. The warning about the profile in step 1 is unchanged. The README, the guide and the integration notes name `/tengu` as the way in. Whether the other model in one of the two reviews of 2026-12-19 came from the way of starting is a separate observation, and this change does not rest on it.

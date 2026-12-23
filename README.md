@@ -17,7 +17,7 @@ python3 tengu/install.py
 
 The installer links `skills/tengu` under `~/.claude/skills` or `$CLAUDE_CONFIG_DIR/skills`. Keep the clone in place. To unlink it, run `python3 tengu/install.py --uninstall`.
 
-Open Claude Code in that folder with the review profile, then start the review with `/tengu`. That is the only way in: Claude does not start a review on its own from a request in plain words.
+Open Claude Code in that folder with the review profile, then start the review with `/tengu`. Claude does not start Tengu on its own from a request in plain words.
 
 ```sh
 claude --model claude-fable-5-2 --effort max
