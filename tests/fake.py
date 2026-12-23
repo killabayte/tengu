@@ -9,7 +9,9 @@ args = sys.argv
 assert all(x in args for x in ("--json", "--ephemeral", "read-only", "--ignore-user-config",
                                "multi_agent", "multi_agent_v2", "apps", "agents.enabled=false",
                                'web_search="disabled"'))
-packet = json.loads(sys.stdin.read().split("\n")[-1])
+text = sys.stdin.read()
+Path(__file__).with_suffix(".input").write_text(text)  # what the reviewer was sent, for the tests
+packet = json.loads(text.split("\n")[-1])
 profile = packet["pair"]
 assert profile["codex"] in args and f'model_reasoning_effort="{profile["codex_effort"]}"' in args
 choice = os.getenv("DECISION", "keep")

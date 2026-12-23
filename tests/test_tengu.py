@@ -75,6 +75,24 @@ class TestTengu(unittest.TestCase):
         del self.idea["trial"]
         self.call("preview", error="needs a trial")
 
+    def test_only_documented_trial_fields_go_on(self):
+        """A pair can hold a field that the packet format does not know, such as the path of a measurement
+        export. Neither the preview nor the reviewer nor a saved file of the run gets it."""
+        pairs = self.idea["trial"]["pairs"]
+        pairs[0].update(log="/private/export/first.log", host={"name": "build-7"})
+        fields = [["after", "baseline_pass", "before", "candidate_pass", "case"]]*len(pairs)
+        shown = self.call("preview")
+        self.assertEqual([sorted(pair) for pair in shown["ideas"][0]["trial"]["cases"]], fields)
+        done = self.call("finish")
+        sent = (self.parent/"reviewer.input").read_text()
+        self.assertEqual([sorted(pair) for pair in json.loads(sent.split("\n")[-1])["ideas"][0]["trial"]["cases"]],
+                         fields)
+        saved = [path.read_text() for path in Path(self.run_dir).rglob("*") if path.is_file()]
+        for text in (json.dumps(shown), json.dumps(done), sent, *saved):
+            self.assertNotIn("first.log", text)
+            self.assertNotIn("build-7", text)
+        self.assertGreater(len(saved), 1)
+
     def test_independent_veto(self):
         self.assertTrue(self.call("preview")["ideas"])
         self.assertFalse(self.call("history"))
