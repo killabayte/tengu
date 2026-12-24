@@ -73,4 +73,6 @@ def challenge(result):
             raise ValueError("Invalid Codex verdict")
     keep = {d["key"] for d in decisions if d["decision"] == "keep"}
     result["ideas"] = [i for i in result["ideas"] if i["key"] in keep]
-    result["review"] = response
+    # Only what was checked above goes on: the response can hold more than the schema that Codex was asked for.
+    result["review"] = {"coverage": response["coverage"],
+                        "decisions": [{key: d[key] for key in ("key", "decision", "reason")} for d in decisions]}

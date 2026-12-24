@@ -19,5 +19,10 @@ if choice == "tool":
     print(json.dumps(dict(type="item.started", item=dict(type="tool_call", tool="exec"))))
     choice = "keep"
 rows = [dict(key=i["key"], decision=choice, reason="fixture") for i in packet["ideas"]]
-Path(args[args.index("-o")+1]).write_text(json.dumps(dict(coverage="Checked.", decisions=rows)))
+answer = dict(coverage="Checked.", decisions=rows)
+if os.getenv("EXTRA"):  # a response with a member that the schema does not know, at both levels
+    answer["note"] = "unasked-note"
+    for row in rows:
+        row["score"] = {"points": "unasked-score"}
+Path(args[args.index("-o")+1]).write_text(json.dumps(answer))
 print(json.dumps(dict(type="turn.completed")))
