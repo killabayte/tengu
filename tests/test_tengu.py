@@ -108,6 +108,22 @@ class TestTengu(unittest.TestCase):
         self.assertEqual(self.call("finish", run)["review"]["decisions"], [])
         self.assertIn("No changes", (Path(run)/"report.md").read_text())
 
+    def test_only_the_checked_fields_of_the_review_go_on(self):
+        """The reviewer's response holds one more member beside `coverage` and one more in its decision. The review
+        that `finish` returns and saves has the checked fields with their values and nothing else."""
+        key = self.call("preview")["ideas"][0]["key"]
+        self.env.update(DECISION="drop", EXTRA="1")
+        review = {"coverage": "Checked.", "decisions": [{"key": key, "decision": "drop", "reason": "fixture"}]}
+        done = self.call("finish")
+        self.assertEqual(done["review"], review)
+        self.assertEqual(done["ideas"], [])
+        saved = Path(self.run_dir)/"result.json"
+        self.assertEqual(json.loads(saved.read_text())["review"], review)
+        self.assertEqual(self.call("preview"), done)
+        for file in (saved, Path(self.run_dir)/"report.md"):
+            for unasked in ("note", "score", "unasked-note", "unasked-score"):
+                self.assertNotIn(unasked, file.read_text(), file.name)
+
     def test_history(self):
         done = self.call("finish")
         self.assertEqual(done["ideas"][0]["trial"]["median_saved"], 3)
